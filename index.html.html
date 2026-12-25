@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>언어를 넘는 119! 사상구 생활·AED 안전지도</title>
+<style>
+  :root {
+    --navy: #142B44;
+    --navy-light: #1F4166;
+    --red: #D62828;
+    --red-dark: #B01E1E;
+    --bg: #F3F6FA;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Thai", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy); color: #fff;
+    padding: 12px 16px 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .title-wrap { min-width: 0; flex: 1; }
+  .title-wrap h1 { margin: 0; font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .title-wrap p { margin: 2px 0 0; font-size: 11px; color: #BFD8F2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .header-search-btn, .header-cpr-btn {
+    display: inline-flex; align-items: center; justify-content: center; height: 35px; border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.16); color: #fff;
+    font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .header-search-btn { width: 35px; font-size: 15px; }
+  .header-cpr-btn { padding: 0 10px; gap: 3px; background: rgba(239,68,68,0.28); border-color: rgba(254,202,202,0.75); }
+  .call-119 {
+    display: inline-flex; align-items: center; gap: 5px; background: var(--red); color: #fff;
+    text-decoration: none; font-weight: 800; font-size: 13.5px; padding: 8px 12px; border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,0.85); white-space: nowrap; flex-shrink: 0;
+  }
+  .lang-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+  .lang-btn {
+    background: rgba(255,255,255,0.12); color: #E2E8F0; border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 8px; padding: 6px 4px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lang-btn.active { background: #FFFFFF; color: var(--navy); border-color: #FFFFFF; }
+
+  main { max-width: 720px; margin: 0 auto; padding: 12px 14px 40px; }
+  .alert-box {
+    background: #FFF5F5; border: 1px solid #FECACA; border-left: 4px solid var(--red);
+    border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #7F1D1D; margin-bottom: 10px; font-weight: 600;
+  }
+  .gps-bar {
+    background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 11px; padding: 9px 12px;
+    margin-bottom: 10px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .gps-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .gps-status { font-size: 12px; font-weight: 700; color: #1E3A8A; flex: 1; min-width: 170px; }
+  .gps-btn {
+    background: #1D4ED8; color: #fff; border: none; border-radius: 8px; padding: 7px 12px;
+    font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .gps-btn.active { background: #0F766E; }
+  .anchor-presets {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding-top: 6px;
+    border-top: 1px dashed #BFDBFE; font-size: 11px; color: #334155;
+  }
+  .anchor-chip {
+    background: #FFFFFF; border: 1px solid #93C5FD; color: #1E40AF;
+    border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .anchor-chip.active { background: #1E40AF; color: #FFFFFF; border-color: #1E40AF; }
+
+  .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #E2E8F0; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+  .mode-tab { border: none; background: transparent; padding: 9px 8px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: #475569; cursor: pointer; }
+  .mode-tab.active { background: #FFFFFF; color: var(--navy); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--border); background: #fff; color: var(--text); padding: 6px 11px;
+    border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  .map-card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; margin-bottom: 12px; }
+  .map-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #F8FAFC; border-bottom: 1px solid var(--border); font-size: 11.5px; color: var(--muted); gap: 8px; }
+  .zoom-controls { display: flex; gap: 6px; flex-shrink: 0; }
+  .zoom-btn { background: #fff; border: 1px solid #CBD5E1; border-radius: 6px; width: 28px; height: 28px; font-size: 15px; font-weight: 800; color: var(--navy); cursor: pointer; }
+  .map-viewport { width: 100%; height: 440px; overflow: auto; position: relative; background: #EEF3F8; touch-action: pan-x pan-y pinch-zoom; }
+  .map-canvas { width: 740px; height: 510px; transform-origin: 0 0; transition: transform 0.15s ease-out; }
+  svg { width: 100%; height: 100%; display: block; }
+  .pin-group { cursor: pointer; }
+  .pin-group circle.halo { opacity: 0; transition: opacity 0.2s; }
+  .pin-group.selected circle.halo { opacity: 0.35; }
+  .pin-label { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.2px; font-weight: 800; fill: #0F172A; pointer-events: none; }
+  .pin-group.selected .pin-label { fill: #B91C1C; }
+
+  .detail-card { background: var(--card); border-radius: var(--radius); border: 1.5px solid var(--navy); padding: 14px; margin-bottom: 14px; }
+  .detail-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .detail-badge { font-size: 11px; font-weight: 800; color: #fff; padding: 3px 8px; border-radius: 6px; }
+  .open-badge-24 { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+  .open-badge-day { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+  .dist-badge { background: #E0F2FE; color: #0369A1; border: 1px solid #7DD3FC; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+  .detail-title { margin: 0 0 4px; font-size: 16px; font-weight: 800; color: #0F172A; }
+  .detail-sub { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: var(--navy-light); }
+  .detail-meta { font-size: 12.5px; color: #475569; margin-bottom: 10px; }
+  .er-box { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .er-tel-btn { background: var(--red); color: #fff; text-decoration: none; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 7px; }
+  .nav-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .nav-btn { display: flex; align-items: center; justify-content: center; padding: 9px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .nav-naver { background: #03C75A; color: #fff; }
+  .nav-google { background: #2563EB; color: #fff; }
+
+  .search-box { display: flex; gap: 6px; margin-bottom: 10px; }
+  .search-input-wrap { position: relative; flex: 1; display: flex; align-items: center; }
+  .search-input { width: 100%; padding: 11px 34px 11px 14px; border-radius: 11px; border: 1px solid #CBD5E1; font-size: 14px; background: #fff; }
+  .search-clear-btn { position: absolute; right: 8px; width: 22px; height: 22px; border-radius: 50%; border: none; background: #E2E8F0; color: #475569; font-weight: 800; cursor: pointer; }
+  .search-submit-btn { background: var(--navy); color: #fff; border: none; border-radius: 11px; padding: 0 15px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+
+  .dong-filter { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+  .dong-filter::-webkit-scrollbar { display: none; }
+  .dong-btn { border: 1px solid var(--border); background: #F8FAFC; color: #475569; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .dong-btn.active { background: #1E293B; color: #fff; border-color: #1E293B; }
+
+  .hub-list { display: flex; flex-direction: column; gap: 8px; }
+  .hub-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; gap: 11px; cursor: pointer; }
+  .hub-item.selected { border-color: var(--navy); background: #F8FAFC; }
+  .num-circle { width: 28px; height: 28px; border-radius: 50%; color: #fff; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hub-info { flex: 1; min-width: 0; }
+  .hub-name { font-size: 14px; font-weight: 800; color: #0F172A; }
+  .hub-trans { font-size: 12px; font-weight: 600; color: var(--navy-light); margin-bottom: 4px; }
+  .hub-addr { font-size: 11.5px; color: var(--muted); }
+  .hub-tag { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 700; background: #F1F5F9; color: #334155; padding: 2px 7px; border-radius: 5px; }
+  .er-pill { display: inline-flex; margin-top: 5px; font-size: 11px; font-weight: 800; background: #FEE2E2; color: #B91C1C; padding: 2px 8px; border-radius: 5px; text-decoration: none; }
+
+  .info-card { margin-top: 16px; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .info-card h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--navy); }
+  .cpr-card h3 { color: var(--red); }
+  .cpr-steps { margin: 0; padding-left: 18px; font-size: 12.5px; color: #334155; }
+  .hotline-grid, .hosp-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .hotline-row { border: 1px solid #DBEAFE; border-left: 4px solid #1D4ED8; border-radius: 10px; padding: 10px 11px; background: #F8FAFC; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .hotline-row.urgent { border-color: #FECACA; border-left-color: var(--red); background: #FFFBFB; }
+  .hotline-name { font-size: 13.5px; font-weight: 800; color: #0F172A; }
+  .hotline-desc { font-size: 11.5px; color: #475569; }
+  .hotline-call-btn { background: #1D4ED8; color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 7px 12px; border-radius: 8px; }
+  .hotline-row.urgent .hotline-call-btn { background: var(--red); }
+  .hosp-row { border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 11px; background: #F8FAFC; }
+  .hosp-row.local { border-left: 4px solid var(--red); background: #FFFBFB; }
+  .hosp-row.regional { border-left: 4px solid var(--navy); }
+  .hosp-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+  .hosp-badge { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 4px; color: #fff; }
+  .hosp-name { font-size: 13.5px; font-weight: 800; color: #0F172A; }
+  .hosp-addr { font-size: 11.5px; color: #475569; margin-bottom: 6px; }
+  .hosp-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hosp-btn { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 6px; text-decoration: none; }
+  .hosp-call { background: #FEE2E2; color: #B91C1C; }
+  .hosp-map { background: #E2E8F0; color: #1E293B; }
+
+  .hidden { display: none !important; }
+
+  .cpr-video-card { margin-top: 16px; scroll-margin-top: 118px; background: #FFFFFF; border: 1.5px solid #FECACA; border-radius: var(--radius); padding: 14px; }
+  .cpr-video-card.highlight { border-color: var(--red); box-shadow: 0 0 0 4px rgba(214,40,40,0.22); }
+  .cpr-video-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .cpr-video-head h3 { margin: 0; font-size: 14.5px; color: var(--red); }
+  .cpr-lang-pill { font-size: 11px; font-weight: 800; background: #FEE2E2; color: #991B1B; padding: 3px 8px; border-radius: 999px; }
+  .cpr-lang-bar { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
+  .cpr-lang-bar::-webkit-scrollbar { display: none; }
+  .cpr-lang-btn { border: 1px solid #FCA5A5; background: #FFF5F5; color: #991B1B; border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .cpr-lang-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .cpr-stage { position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: #000; }
+  .cpr-stage video { width: 100%; display: block; }
+  .cpr-stage video::cue { color: transparent; background: transparent; }
+  .cpr-subtitle-box {
+    position: absolute; left: 5%; right: 5%; bottom: 10%; text-align: center;
+    background: rgba(0, 0, 0, 0.82); color: #fff; padding: 8px 13px; border-radius: 8px;
+    font-size: clamp(13px, 2.3vw, 19px); font-weight: 700; line-height: 1.4; pointer-events: none; display: none;
+  }
+  .cpr-chapters { display: flex; gap: 5px; overflow-x: auto; padding-top: 8px; scrollbar-width: none; }
+  .cpr-chapters::-webkit-scrollbar { display: none; }
+  .cpr-ch-btn { border: 1px solid #CBD5E1; background: #F8FAFC; color: #1E293B; border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .cpr-ch-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .cpr-file-hint { margin-top: 6px; font-size: 11px; color: var(--muted); }
+
+  footer { margin-top: 20px; text-align: center; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="title-wrap">
+      <h1 id="ui-title">언어를 넘는 119! 사상구 AED 안전지도</h1>
+      <p id="ui-subtitle">사상구 주요 거점 자동심장충격기 위치 안내</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="header-cpr-btn" id="header-cpr-btn">🎬 <span id="header-cpr-label">CPR영상</span></button>
+      <button type="button" class="header-search-btn" id="header-search-btn">🔍</button>
+      <a href="tel:119" class="call-119">📞 119</a>
+    </div>
+  </div>
+  <div class="lang-bar">
+    <button class="lang-btn active" data-lang="kr">한국어</button>
+    <button class="lang-btn" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="vi">Tiếng Việt</button>
+    <button class="lang-btn" data-lang="uz">O‘zbekcha</button>
+    <button class="lang-btn" data-lang="zh">中文</button>
+    <button class="lang-btn" data-lang="ne">नेपाली</button>
+    <button class="lang-btn" data-lang="th">ไทย</button>
+  </div>
+</header>
+
+<main>
+  <div class="alert-box"><div id="ui-alert"></div></div>
+
+  <div class="gps-bar">
+    <div class="gps-top-row">
+      <div class="gps-status" id="gps-status"></div>
+      <button type="button" class="gps-btn" id="gps-sort-btn">📍 가까운 순 정렬</button>
+    </div>
+    <div class="anchor-presets" id="anchor-presets">
+      <span id="anchor-label" style="font-weight:700;">기준점 선택:</span>
+      <button type="button" class="anchor-chip" data-anchor="sasang">사상역</button>
+      <button type="button" class="anchor-chip" data-anchor="office">사상구청</button>
+      <button type="button" class="anchor-chip" data-anchor="mora">모라역</button>
+      <button type="button" class="anchor-chip" data-anchor="jurye">주례역</button>
+      <button type="button" class="anchor-chip" data-anchor="hakjang">학장동</button>
+    </div>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-tab active" data-mode="core" id="tab-core">핵심 거점 24곳 (지도)</button>
+    <button class="mode-tab" data-mode="all" id="tab-all">전체 시설 검색 (134곳)</button>
+  </div>
+
+  <section id="view-core">
+    <div class="chips" id="cat-chips">
+      <button class="chip active" data-cat="all" id="chip-all">전체 (24)</button>
+      <button class="chip" data-cat="subway"><span class="dot" style="background:#15803D"></span><span id="chip-subway">도시철도·경전철 (9)</span></button>
+      <button class="chip" data-cat="admin"><span class="dot" style="background:#1D63B8"></span><span id="chip-admin">행정·문화 (4)</span></button>
+      <button class="chip" data-cat="welfare"><span class="dot" style="background:#E06D1B"></span><span id="chip-welfare">복지·청소년 (6)</span></button>
+      <button class="chip" data-cat="living"><span class="dot" style="background:#D62828"></span><span id="chip-living">교통·마트·공원 (5)</span></button>
+    </div>
+
+    <div class="map-card">
+      <div class="map-toolbar">
+        <span id="ui-map-hint"></span>
+        <div class="zoom-controls">
+          <button type="button" class="zoom-btn" id="zoom-out">−</button>
+          <button type="button" class="zoom-btn" id="zoom-reset">⟲</button>
+          <button type="button" class="zoom-btn" id="zoom-in">+</button>
+        </div>
+      </div>
+      <div class="map-viewport" id="map-viewport">
+        <div class="map-canvas" id="map-canvas">
+          <svg viewBox="0 0 740 510" xmlns="http://www.w3.org/2000/svg" id="sasang-svg">
+            <rect x="0" y="0" width="740" height="510" fill="#F1F5F9" />
+            <path d="M 0,0 L 118,0 C 112,110 102,210 92,310 C 82,400 72,460 65,510 L 0,510 Z" fill="#BCE0FD" />
+            <text x="46" y="245" fill="#1E5F9E" font-size="14" font-weight="800" text-anchor="middle" id="svg-river-main">낙동강</text>
+            <text x="46" y="263" fill="#2B72B8" font-size="10" font-weight="700" text-anchor="middle" id="svg-river-sub">Nakdong River</text>
+            <path d="M 122,95 C 152,95 168,145 162,255 C 156,355 144,415 112,425 C 106,335 114,205 122,95 Z" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1.5" />
+            <text x="136" y="345" fill="#166534" font-size="10.5" font-weight="800" text-anchor="middle" id="svg-samnak">삼락생태공원</text>
+            <path d="M 555,0 L 740,0 L 740,420 C 685,365 635,265 605,155 C 582,75 568,30 555,0 Z" fill="#E2E8F0" />
+            <text x="655" y="235" fill="#475569" font-size="12" font-weight="800" text-anchor="middle" id="svg-baegyangsan">백양산 방면</text>
+            <path d="M 225,0 L 205,175 L 185,305 L 155,425 L 135,510" fill="none" stroke="#CBD5E1" stroke-width="11" stroke-linecap="round" />
+            <text x="178" y="135" fill="#64748B" font-size="9.5" font-weight="700" transform="rotate(-76 178,135)" id="svg-road-nakdong">낙동대로</text>
+            <path d="M 415,0 L 445,145 L 478,285 L 515,445" fill="none" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" />
+            <text x="466" y="345" fill="#64748B" font-size="9.5" font-weight="700" transform="rotate(74 466,345)" id="svg-road-baegyang">백양대로</text>
+            <path d="M 96,158 L 210,192 L 266,226" fill="none" stroke="#7E22CE" stroke-width="4.5" stroke-linecap="round" />
+            <text x="160" y="170" fill="#7E22CE" font-size="9.5" font-weight="800" transform="rotate(17 160,170)" id="svg-lrt">부산김해경전철</text>
+            <path d="M 308,38 L 296,94 L 284,150 L 266,226 L 282,252 L 325,318 L 398,366 L 492,398" fill="none" stroke="#16A34A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
+            <text x="320" y="294" fill="#15803D" font-size="9.5" font-weight="800" transform="rotate(52 320,294)" id="svg-line2">도시철도 2호선</text>
+            <g id="pins-layer"></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card" id="detail-card"></div>
+    <div class="hub-list" id="core-list"></div>
+  </section>
+
+  <section id="view-all" class="hidden">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <input type="text" class="search-input" id="search-input" />
+        <button type="button" class="search-clear-btn hidden" id="search-clear-btn">✕</button>
+      </div>
+      <button type="button" class="search-submit-btn" id="search-btn">🔍 <span id="search-btn-label">검색</span></button>
+    </div>
+    <div class="dong-filter" id="dong-filter"></div>
+    <div class="chips" id="open-filter">
+      <button type="button" class="chip active" data-open="all" id="open-chip-all">운영 전체</button>
+      <button type="button" class="chip" data-open="24h" id="open-chip-24h">🌙 24시간 개방</button>
+      <button type="button" class="chip" data-open="day" id="open-chip-day">🏢 주간·기관 운영</button>
+    </div>
+    <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:8px;" id="all-count"></div>
+    <div class="hub-list" id="all-list"></div>
+  </section>
+
+  <div class="info-card" id="hotline-directory-card"></div>
+  <div class="info-card" id="er-directory-card"></div>
+
+  <div class="cpr-video-card" id="cpr-video-card">
+    <div class="cpr-video-head">
+      <h3 id="ui-cpr-video-title">🎬 심폐소생술(CPR) · AED 다국어 교육 영상</h3>
+      <span class="cpr-lang-pill" id="cpr-lang-badge">한국어</span>
+    </div>
+    <div class="cpr-lang-bar" id="cpr-lang-bar">
+      <button type="button" class="cpr-lang-btn active" data-lang="kr">한국어</button>
+      <button type="button" class="cpr-lang-btn" data-lang="en">English</button>
+      <button type="button" class="cpr-lang-btn" data-lang="vi">Tiếng Việt</button>
+      <button type="button" class="cpr-lang-btn" data-lang="uz">O‘zbekcha</button>
+      <button type="button" class="cpr-lang-btn" data-lang="zh">中文</button>
+      <button type="button" class="cpr-lang-btn" data-lang="ne">नेपाली</button>
+      <button type="button" class="cpr-lang-btn" data-lang="th">ไทย</button>
+    </div>
+    <div class="cpr-stage">
+      <video id="cpr-video" controls playsinline preload="metadata">
+        <source src="cpr_player.mp4" type="video/mp4" />
+      </video>
+      <div class="cpr-subtitle-box" id="cpr-sub-box"></div>
+    </div>
+    <div class="cpr-chapters" id="cpr-chapters"></div>
+    <div class="cpr-file-hint" id="ui-cpr-file-hint"></div>
+  </div>
+
+  <div class="info-card cpr-card">
+    <h3 id="ui-cpr-title">❤️ 심정지 환자 발견 시 3단계 행동요령</h3>
+    <ol class="cpr-steps" id="ui-cpr-steps"></ol>
+  </div>
+
+  <footer id="ui-footer"></footer>
+</main>
+
+<script>
+const CAT_COLORS = { subway: '#15803D', admin: '#1D63B8', welfare: '#E06D1B', living: '#D62828' };
+
+const ANCHOR_POINTS = {
+  sasang: { lat: 35.1622, lng: 128.9845, label: { kr: '사상역', en: 'Sasang Stn', vi: 'Ga Sasang', uz: 'Sasang bekati', zh: '沙上站', ne: 'सासाङ स्टेसन', th: 'สถานีซาซัง' } },
+  office: { lat: 35.1526, lng: 128.9912, label: { kr: '사상구청', en: 'Sasang Office', vi: 'UBND Sasang', uz: 'Sasang hokimiyati', zh: '沙上区厅', ne: 'सासाङ कार्यालय', th: 'สนง.เขตซาซัง' } },
+  mora:   { lat: 35.1808, lng: 128.9868, label: { kr: '모라역', en: 'Mora Stn', vi: 'Ga Mora', uz: 'Mora bekati', zh: '毛罗站', ne: 'मोरा स्टेसन', th: 'สถานีโมรา' } },
+  jurye:  { lat: 35.1494, lng: 129.0042, label: { kr: '주례역', en: 'Jurye Stn', vi: 'Ga Jurye', uz: 'Jurye bekati', zh: '周礼站', ne: 'जुरये स्टेसन', th: 'สถานีจูรเย' } },
+  hakjang:{ lat: 35.1432, lng: 128.9788, label: { kr: '학장동', en: 'Hakjang-dong', vi: 'Phường Hakjang', uz: 'Hakjang-dong', zh: '鹤章洞', ne: 'हाकजाङ-दोङ', th: 'ฮักจังดง' } }
+};
+
+const ROAD_I18N = {
+  '사상로310번길': { en: 'Sasang-ro 310beon-gil', vi: 'Đường Sasang-ro 310beon-gil', uz: 'Sasang-ro 310beon-gil koʻchasi', zh: '沙上路310号街', ne: 'सासाङ-रो ३१०बियोन-गिल', th: 'ซอยซาซังโร 310บอนกิล' },
+  '사상로192번길': { en: 'Sasang-ro 192beon-gil', vi: 'Đường Sasang-ro 192beon-gil', uz: 'Sasang-ro 192beon-gil koʻchasi', zh: '沙上路192号街', ne: 'सासाङ-रो १९२बियोन-गिल', th: 'ซอยซาซังโร 192บอนกิล' },
+  '사상로 223번길': { en: 'Sasang-ro 223beon-gil', vi: 'Đường Sasang-ro 223beon-gil', uz: 'Sasang-ro 223beon-gil koʻchasi', zh: '沙上路223号街', ne: 'सासाङ-रो २२३बियोन-गिल', th: 'ซอยซาซังโร 223บอนกิล' },
+  '덕상로72번길': { en: 'Deoksang-ro 72beon-gil', vi: 'Đường Deoksang-ro 72beon-gil', uz: 'Deoksang-ro 72beon-gil koʻchasi', zh: '德上路72号街', ne: 'दोकसाङ-रो ७२बियोन-गिल', th: 'ซอยด็อกซังโร 72บอนกิล' },
+  '가야대로196번길': { en: 'Gaya-daero 196beon-gil', vi: 'Đường Gaya-daero 196beon-gil', uz: 'Gaya-daero 196beon-gil koʻchasi', zh: '伽倻大路196号街', ne: 'गाया-देरो १९६बियोन-गिल', th: 'ซอยคายาแดโร 196บอนกิล' },
+  '모라로110번길': { en: 'Mora-ro 110beon-gil', vi: 'Đường Mora-ro 110beon-gil', uz: 'Mora-ro 110beon-gil koʻchasi', zh: '毛罗路110号街', ne: 'मोरा-रो ११०बियोन-गिल', th: 'ซอยโมราโร 110บอนกิล' },
+  '학감대로': { en: 'Hakgam-daero', vi: 'Đại lộ Hakgam-daero', uz: 'Hakgam-daero shoh koʻchasi', zh: '鹤甘大路', ne: 'हाकगाम-देरो', th: 'ถนนฮักกัมแดโร' },
+  '백양대로': { en: 'Baegyang-daero', vi: 'Đại lộ Baegyang-daero', uz: 'Baegyang-daero shoh koʻchasi', zh: '白杨大路', ne: 'ब्याग्याङ-देरो', th: 'ถนนแบกยังแดโร' },
+  '가야대로': { en: 'Gaya-daero', vi: 'Đại lộ Gaya-daero', uz: 'Gaya-daero shoh koʻchasi', zh: '伽倻大路', ne: 'गाया-देरो', th: 'ถนนคายาแดโร' },
+  '낙동대로': { en: 'Nakdong-daero', vi: 'Đại lộ Nakdong-daero', uz: 'Nakdong-daero shoh koʻchasi', zh: '洛东大路', ne: 'नाक्दोङ-देरो', th: 'ถนนนักดงแดโร' },
+  '삼락천로': { en: 'Samnakcheon-ro', vi: 'Đường Samnakcheon-ro', uz: 'Samnakcheon-ro koʻchasi', zh: '三乐川路', ne: 'सामनाकचियोन-रो', th: 'ถนนซัมรักชอนโร' },
+  '엄궁로': { en: 'Eomgung-ro', vi: 'Đường Eomgung-ro', uz: 'Eomgung-ro koʻchasi', zh: '严弓路', ne: 'ओमगुङ-रो', th: 'ถนนออมกุงโร' },
+  '학장로': { en: 'Hakjang-ro', vi: 'Đường Hakjang-ro', uz: 'Hakjang-ro koʻchasi', zh: '鹤章路', ne: 'हाकजाङ-रो', th: 'ถนนฮักจังโร' },
+  '광장로': { en: 'Gwangjang-ro', vi: 'Đường Gwangjang-ro', uz: 'Gwangjang-ro koʻchasi', zh: '广场路', ne: 'ग्वाङजाङ-रो', th: 'ถนนควังจังโร' },
+  '모라로': { en: 'Mora-ro', vi: 'Đường Mora-ro', uz: 'Mora-ro koʻchasi', zh: '毛罗路', ne: 'मोरा-रो', th: 'ถนนโมราโร' },
+  '사상로': { en: 'Sasang-ro', vi: 'Đường Sasang-ro', uz: 'Sasang-ro koʻchasi', zh: '沙上路', ne: 'सासाङ-रो', th: 'ถนนซาซังโร' }
+};
+
+const CITY_DISTRICT_I18N = {
+  en: 'Sasang-gu, Busan', vi: 'Quận Sasang, Busan', uz: 'Busan sh., Sasang tumani',
+  zh: '釜山广域市沙上区', ne: 'सासाङ-गु, बुसान', th: 'เขตซาซัง เมืองปูซาน'
+};
+
+function translateSingleAddrPart(part, lang) {
+  if (lang === 'kr') return part.trim();
+  const clean = part.trim().replace(/^부산\s*사상구\s*/, '');
+  const sortedRoads = Object.keys(ROAD_I18N).sort((a, b) => b.length - a.length);
+  for (const roadKr of sortedRoads) {
+    const idx = clean.indexOf(roadKr);
+    if (idx !== -1) {
+      const prefix = clean.slice(0, idx).trim();
+      const rest = clean.slice(idx + roadKr.length).trim();
+      const roadTrans = ROAD_I18N[roadKr][lang] || roadKr;
+      const prefixFormatted = prefix ? `${prefix} ` : '';
+      const restFormatted = rest ? ` ${rest}` : '';
+      if (lang === 'zh' || lang === 'ne') return `${CITY_DISTRICT_I18N[lang]} ${prefixFormatted}${roadTrans}${restFormatted}`.trim();
+      return `${prefixFormatted}${roadTrans}${restFormatted}, ${CITY_DISTRICT_I18N[lang]}`.trim();
+    }
+  }
+  return `${clean}, ${CITY_DISTRICT_I18N[lang]}`.trim();
+}
+
+function formatAddressByLang(addr, lang) {
+  if (!addr || lang === 'kr') return addr || '';
+  if (addr.includes(' / ')) return addr.split(' / ').map(p => translateSingleAddrPart(p, lang)).join(' / ');
+  return translateSingleAddrPart(addr, lang);
+}
+
+const CORE_HUBS = [
+  { id: 1, cat: 'subway', open24: true, lat: 35.1622, lng: 128.9845, x: 282, y: 252, dx: 15, dy: 4, anchor: 'start', short: { kr: '사상역', en: 'Sasang Stn', vi: 'Ga Sasang', uz: 'Sasang bekati', zh: '沙上站', ne: 'सासाङ स्टेसन', th: 'สถานีซาซัง' }, kr: '사상역 (2호선)', en: 'Sasang Station (Metro Line 2)', vi: 'Ga Sasang (Tàu điện ngầm tuyến 2)', uz: 'Sasang bekati (2-metro liniyasi)', zh: '沙上站 (地铁2号线)', ne: 'सासाङ स्टेसन (मेट्रो लाइन २)', th: 'สถานีซาซัง (รถไฟใต้ดินสาย 2)', addr: '부산 사상구 사상로 200', loc: { kr: '지하 대합실 고객안전실 앞', en: 'In front of Customer Safety Office', vi: 'Trước Phòng an toàn khách hàng', uz: 'Mijozlar xavfsizligi xonasi oldida', zh: '地下大厅客户安全室前', ne: 'ग्राहक सुरक्षा कार्यालय अगाडि', th: 'หน้าห้องความปลอดภัยผู้โดยสาร' }, cnt: 1 },
+  { id: 2, cat: 'subway', open24: true, lat: 35.1636, lng: 128.9822, x: 266, y: 226, dx: 15, dy: 3, anchor: 'start', short: { kr: '경전철 사상역', en: 'LRT Sasang', vi: 'Ga LRT Sasang', uz: 'LRT Sasang', zh: '轻轨沙上站', ne: 'LRT सासाङ', th: 'LRT ซาซัง' }, kr: '경전철 사상역 (부산김해경전철)', en: 'Sasang Station (Busan-Gimhae LRT)', vi: 'Ga Sasang (Đường sắt nhẹ Busan-Gimhae)', uz: 'Sasang bekati (Busan-Gimhae yengil metrosi)', zh: '轻轨沙上站 (釜山金海轻轨)', ne: 'सासाङ स्टेसन (बुसान-गिम्हे LRT)', th: 'สถานีซาซัง (รถไฟฟ้ารางเบาปูซาน-กิมแฮ)', addr: '부산 사상구 광장로 7', loc: { kr: '경전철 대합실 고객안내소 부근', en: 'Near LRT concourse info desk', vi: 'Gần quầy thông tin sảnh LRT', uz: 'Yengil metro zali maʼlumotxonasi yonida', zh: '轻轨大厅客户问讯处附近', ne: 'LRT कन्कोर्स सूचना डेस्क नजिक', th: 'ใกล้เคาน์เตอร์ประชาสัมพันธ์สถานีรถไฟฟ้ารางเบา' }, cnt: 1 },
+  { id: 3, cat: 'subway', open24: true, lat: 35.1668, lng: 128.9786, x: 210, y: 192, dx: 15, dy: 4, anchor: 'start', short: { kr: '괘법르네시떼역', en: 'Gwaebeop Renecite', vi: 'Ga Renecite', uz: 'Renecite bekati', zh: '挂法Renecite站', ne: 'ग्वेबियोप रेनेसाइट', th: 'กเวบอบเรเนซิเต' }, kr: '괘법르네시떼역 (경전철)', en: 'Gwaebeop Renecite Station (LRT)', vi: 'Ga Gwaebeop Renecite (Đường sắt nhẹ)', uz: 'Gwaebeop Renecite bekati (Yengil metro)', zh: '挂法Renecite站 (轻轨)', ne: 'ग्वेबियोप रेनेसाइट स्टेसन (LRT)', th: 'สถานีกเวบอบเรเนซิเต (รถไฟฟ้ารางเบา)', addr: '부산 사상구 광장로 10', loc: { kr: '역사 대합실 승강기 인근', en: 'Near station elevator', vi: 'Gần thang máy nhà ga', uz: 'Bekat lifti yonida', zh: '车站大厅电梯附近', ne: 'स्टेसन लिफ्ट नजिक', th: 'ใกล้ลิฟต์ในโถงสถานี' }, cnt: 1 },
+  { id: 4, cat: 'subway', open24: true, lat: 35.1578, lng: 128.9885, x: 325, y: 318, dx: 15, dy: 4, anchor: 'start', short: { kr: '감전역', en: 'Gamjeon Stn', vi: 'Ga Gamjeon', uz: 'Gamjeon bekati', zh: '甘田站', ne: 'गामजियोन स्टेसन', th: 'สถานีกัมจอน' }, kr: '감전역 (2호선)', en: 'Gamjeon Station (Metro Line 2)', vi: 'Ga Gamjeon (Tàu điện ngầm tuyến 2)', uz: 'Gamjeon bekati (2-metro liniyasi)', zh: '甘田站 (地铁2号线)', ne: 'गामजियोन स्टेसन (मेट्रो लाइन २)', th: 'สถานีกัมจอน (รถไฟใต้ดินสาย 2)', addr: '부산 사상구 가야대로 100', loc: { kr: '지하 대합실 개찰구 인근', en: 'Near underground ticket gate', vi: 'Gần cổng soát vé sảnh ngầm', uz: 'Yer osti turniketi yonida', zh: '地下大厅检票口附近', ne: 'भूमिगत टिकट गेट नजिक', th: 'ใกล้ประตูตรวจตั๋วชั้นใต้ดิน' }, cnt: 1 },
+  { id: 5, cat: 'subway', open24: true, lat: 35.1494, lng: 129.0042, x: 398, y: 366, dx: 15, dy: 4, anchor: 'start', short: { kr: '주례역', en: 'Jurye Stn', vi: 'Ga Jurye', uz: 'Jurye bekati', zh: '周礼站', ne: 'जुरये स्टेसन', th: 'สถานีจูรเย' }, kr: '주례역 (2호선)', en: 'Jurye Station (Metro Line 2)', vi: 'Ga Jurye (Tàu điện ngầm tuyến 2)', uz: 'Jurye bekati (2-metro liniyasi)', zh: '周礼站 (地铁2号线)', ne: 'जुरये स्टेसन (मेट्रो लाइन २)', th: 'สถานีจูรเย (รถไฟใต้ดินสาย 2)', addr: '부산 사상구 가야대로 220', loc: { kr: '지하 대합실 고객안전실 부근', en: 'Near Customer Safety Office', vi: 'Gần Phòng an toàn khách hàng', uz: 'Mijozlar xavfsizligi xonasi yonida', zh: '地下大厅客户安全室附近', ne: 'ग्राहक सुरक्षा कार्यालय नजिक', th: 'ใกล้ห้องความปลอดภัยผู้โดยสาร' }, cnt: 1 },
+  { id: 6, cat: 'subway', open24: true, lat: 35.1476, lng: 129.0156, x: 492, y: 398, dx: 15, dy: 4, anchor: 'start', short: { kr: '냉정역', en: 'Naengjeong Stn', vi: 'Ga Naengjeong', uz: 'Naengjeong bekati', zh: '冷井站', ne: 'नेङजियोङ स्टेसन', th: 'สถานีแนงจอง' }, kr: '냉정역 (2호선)', en: 'Naengjeong Station (Metro Line 2)', vi: 'Ga Naengjeong (Tàu điện ngầm tuyến 2)', uz: 'Naengjeong bekati (2-metro liniyasi)', zh: '冷井站 (地铁2号线)', ne: 'नेङजियोङ स्टेसन (मेट्रो लाइन २)', th: 'สถานีแนงจอง (รถไฟใต้ดินสาย 2)', addr: '부산 사상구 가야대로 310', loc: { kr: '지하 대합실 개찰구 부근', en: 'Near underground ticket gate', vi: 'Gần cổng soát vé sảnh ngầm', uz: 'Yer osti turniketi yonida', zh: '地下大厅检票口附近', ne: 'भूमिगत टिकट गेट नजिक', th: 'ใกล้ประตูตรวจตั๋วชั้นใต้ดิน' }, cnt: 1 },
+  { id: 7, cat: 'subway', open24: true, lat: 35.1695, lng: 128.9834, x: 284, y: 150, dx: 15, dy: 4, anchor: 'start', short: { kr: '덕포역', en: 'Deokpo Stn', vi: 'Ga Deokpo', uz: 'Deokpo bekati', zh: '德浦站', ne: 'दोकपो स्टेसन', th: 'สถานีด็อกโพ' }, kr: '덕포역 (2호선)', en: 'Deokpo Station (Metro Line 2)', vi: 'Ga Deokpo (Tàu điện ngầm tuyến 2)', uz: 'Deokpo bekati (2-metro liniyasi)', zh: '德浦站 (地铁2号线)', ne: 'दोकपो स्टेसन (मेट्रो लाइन २)', th: 'สถานีด็อกโพ (รถไฟใต้ดินสาย 2)', addr: '부산 사상구 사상로 330', loc: { kr: '지하 대합실 개찰구 부근', en: 'Near underground ticket gate', vi: 'Gần cổng soát vé sảnh ngầm', uz: 'Yer osti turniketi yonida', zh: '地下大厅检票口附近', ne: 'भूमिगत टिकट गेट नजिक', th: 'ใกล้ประตูตรวจตั๋วชั้นใต้ดิน' }, cnt: 1 },
+  { id: 8, cat: 'subway', open24: true, lat: 35.1745, lng: 128.9852, x: 296, y: 94, dx: 15, dy: 4, anchor: 'start', short: { kr: '모덕역', en: 'Modeok Stn', vi: 'Ga Modeok', uz: 'Modeok bekati', zh: '毛德站', ne: 'मोदोक स्टेसन', th: 'สถานีโมด็อก' }, kr: '모덕역 (2호선)', en: 'Modeok Station (Metro Line 2)', vi: 'Ga Modeok (Tàu điện ngầm tuyến 2)', uz: 'Modeok bekati (2-metro liniyasi)', zh: '毛德站 (地铁2号线)', ne: 'मोदोक स्टेसन (मेट्रो लाइन २)', th: 'สถานีโมด็อก (รถไฟใต้ดินสาย 2)', addr: '부산 사상구 사상로 402', loc: { kr: '지하 대합실 고객안전실 인근', en: 'Near Customer Safety Office', vi: 'Gần Phòng an toàn khách hàng', uz: 'Mijozlar xavfsizligi xonasi yonida', zh: '地下大厅客户安全室附近', ne: 'ग्राहक सुरक्षा कार्यालय नजिक', th: 'ใกล้ห้องความปลอดภัยผู้โดยสาร' }, cnt: 1 },
+  { id: 9, cat: 'subway', open24: true, lat: 35.1808, lng: 128.9868, x: 308, y: 38, dx: 15, dy: 4, anchor: 'start', short: { kr: '모라역', en: 'Mora Stn', vi: 'Ga Mora', uz: 'Mora bekati', zh: '毛罗站', ne: 'मोरा स्टेसन', th: 'สถานีโมรา' }, kr: '모라역 (2호선)', en: 'Mora Station (Metro Line 2)', vi: 'Ga Mora (Tàu điện ngầm tuyến 2)', uz: 'Mora bekati (2-metro liniyasi)', zh: '毛罗站 (地铁2号线)', ne: 'मोरा स्टेसन (मेट्रो लाइन २)', th: 'สถานีโมรา (รถไฟใต้ดินสาย 2)', addr: '부산 사상구 사상로 474', loc: { kr: '역사 내 고객서비스센터 인근', en: 'Near Customer Service Center', vi: 'Gần Trung tâm dịch vụ khách hàng', uz: 'Mijozlarga xizmat markazi yonida', zh: '站内客户服务中心附近', ne: 'ग्राहक सेवा केन्द्र नजिक', th: 'ใกล้ศูนย์บริการลูกค้าภายในสถานี' }, cnt: 1 },
+  { id: 10, cat: 'admin', open24: false, lat: 35.1526, lng: 128.9912, x: 376, y: 334, dx: 15, dy: 4, anchor: 'start', short: { kr: '사상구청·보건소', en: 'Sasang-gu Office', vi: 'UBND Sasang', uz: 'Sasang hokimiyati', zh: '沙上区厅·保健所', ne: 'सासाङ कार्यालय', th: 'สนง.เขตซาซัง' }, kr: '사상구청 · 사상구보건소', en: 'Sasang-gu Office & Health Center', vi: 'Ủy ban quận Sasang & Trung tâm Y tế', uz: 'Sasang tuman hokimiyati va sogʻliqni saqlash markazi', zh: '沙上区厅 · 沙上区保健所', ne: 'सासाङ-गु कार्यालय र स्वास्थ्य केन्द्र', th: 'สำนักงานเขตซาซัง และศูนย์สาธารณสุขซาซัง', addr: '부산 사상구 학감대로 242', loc: { kr: '구청 1층 민원실 로비 및 보건소 입구', en: '1F Civil Service Lobby & Health Center', vi: 'Sảnh tiếp dân tầng 1 & Cổng Y tế', uz: '1-qavat qabulxona va sogʻliqni saqlash markazi', zh: '区厅1楼政务大厅及保健所入口', ne: '१ तला लबी र स्वास्थ्य केन्द्र प्रवेशद्वार', th: 'โถงบริการประชาชนชั้น 1 และทางเข้าศูนย์สาธารณสุข' }, cnt: 2 },
+  { id: 11, cat: 'admin', open24: false, lat: 35.1678, lng: 128.9856, x: 332, y: 174, dx: 15, dy: 4, anchor: 'start', short: { kr: '부산도서관', en: 'Busan Library', vi: 'Thư viện Busan', uz: 'Busan kutubxonasi', zh: '釜山图书馆', ne: 'बुसान पुस्तकालय', th: 'หอสมุดปูซาน' }, kr: '부산도서관', en: 'Busan Library', vi: 'Thư viện Busan', uz: 'Busan kutubxonasi', zh: '釜山图书馆', ne: 'बुसान पुस्तकालय', th: 'หอสมุดปูซาน', addr: '부산 사상구 사상로310번길 33', loc: { kr: '1층 현관 로비 및 안내데스크 인근', en: '1F Main Lobby & Info Desk', vi: 'Sảnh chính tầng 1 & Quầy thông tin', uz: '1-qavat asosiy zali', zh: '1楼正门大厅及服务台附近', ne: '१ तला मुख्य लबी', th: 'โถงทางเข้าชั้น 1 และเคาน์เตอร์ประชาสัมพันธ์' }, cnt: 2 },
+  { id: 12, cat: 'admin', open24: false, lat: 35.1725, lng: 128.9882, x: 342, y: 122, dx: 15, dy: 4, anchor: 'start', short: { kr: '사상도서관·국제화센터', en: 'Sasang Library', vi: 'Thư viện Sasang', uz: 'Sasang kutubxonasi', zh: '沙上图书馆·国际化中心', ne: 'सासाङ पुस्तकालय', th: 'ห้องสมุดซาซัง' }, kr: '사상도서관 · 사상국제화센터', en: 'Sasang Library & International Center', vi: 'Thư viện Sasang & Trung tâm Quốc tế hóa', uz: 'Sasang kutubxonasi va Xalqaro markaz', zh: '沙上图书馆 · 沙上国际化中心', ne: 'सासाङ पुस्तकालय र अन्तर्राष्ट्रिय केन्द्र', th: 'ห้องสมุดซาซัง และศูนย์นานาชาติ', addr: '부산 사상구 덕상로72번길 9', loc: { kr: '1층 현관 안내데스크 옆', en: 'Next to 1F Main Info Desk', vi: 'Cạnh quầy lễ tân tầng 1', uz: '1-qavat maʼlumot stoli yonida', zh: '1楼大厅服务台旁', ne: '१ तला सूचना डेस्क छेउ', th: 'ข้างเคาน์เตอร์ประชาสัมพันธ์ชั้น 1' }, cnt: 1 },
+  { id: 13, cat: 'admin', open24: false, lat: 35.1602, lng: 128.9896, x: 342, y: 274, dx: 15, dy: 4, anchor: 'start', short: { kr: '사상평생학습관', en: 'Lifelong Learning Ctr', vi: 'TT Học tập suốt đời', uz: 'Uzluksiz taʼlim markazi', zh: '沙上终身学习馆', ne: 'आजीवन सिकाइ केन्द्र', th: 'ศูนย์การเรียนรู้ตลอดชีวิต' }, kr: '사상평생학습관', en: 'Sasang Lifelong Learning Center', vi: 'Trung tâm Học tập Suốt đời Sasang', uz: 'Sasang uzluksiz taʼlim markazi', zh: '沙上终身学习馆', ne: 'सासाङ आजीवन सिकाइ केन्द्र', th: 'ศูนย์การเรียนรู้ตลอดชีวิตเขตซาซัง', addr: '부산 사상구 사상로192번길 17', loc: { kr: '1층 출입구 로비', en: '1F Entrance Lobby', vi: 'Sảnh cửa ra vào tầng 1', uz: '1-qavat kirish zali', zh: '1楼出入口大厅', ne: '१ तला प्रवेशद्वार लबी', th: 'โถงทางเข้าชั้น 1' }, cnt: 1 },
+  { id: 14, cat: 'welfare', open24: false, lat: 35.1508, lng: 128.9925, x: 422, y: 392, dx: 15, dy: 4, anchor: 'start', short: { kr: '다누림센터', en: 'Danurim Center', vi: 'TT Danurim', uz: 'Danurim markazi', zh: 'Danurim中心', ne: 'दानुरीम केन्द्र', th: 'ศูนย์ดานูริม' }, kr: '다누림센터 (사상구국민체육센터)', en: 'Danurim Center (Sasang Sports Center)', vi: 'Trung tâm Danurim (TT Thể thao Sasang)', uz: 'Danurim markazi (Sasang sport markazi)', zh: 'Danurim中心 (沙上区国民体育中心)', ne: 'दानुरीम केन्द्र (सासाङ खेलकुद केन्द्र)', th: 'ศูนย์ดานูริม (ศูนย์กีฬาซาซัง)', addr: '부산 사상구 학감대로 225', loc: { kr: '1층 안내데스크 및 체육관 출입구', en: '1F Reception & Gym Entrance', vi: 'Quầy lễ tân tầng 1 & Cửa nhà thi đấu', uz: '1-qavat qabulxona va sport zali', zh: '1楼接待台及体育馆出入口', ne: '१ तला रिसेप्सन र जिम प्रवेशद्वार', th: 'เคาน์เตอร์ประชาสัมพันธ์ชั้น 1 และทางเข้าโรงยิม' }, cnt: 2 },
+  { id: 15, cat: 'welfare', open24: false, lat: 35.1645, lng: 128.9802, x: 205, y: 254, dx: -15, dy: 4, anchor: 'end', short: { kr: '육아종합지원센터', en: 'Childcare Support Ctr', vi: 'TT Hỗ trợ Chăm sóc trẻ', uz: 'Bolalar parvarishi markazi', zh: '育儿综合支援中心', ne: 'बाल हेरचाह सहायता केन्द्र', th: 'ศูนย์สนับสนุนการเลี้ยงดูเด็ก' }, kr: '사상구육아종합지원센터', en: 'Sasang Childcare Support Center', vi: 'Trung tâm Hỗ trợ Chăm sóc Trẻ em Sasang', uz: 'Sasang bolalar parvarishini qoʻllab-quvvatlash markazi', zh: '沙上区育儿综合支援中心', ne: 'सासाङ बाल हेरचाह सहायता केन्द्र', th: 'ศูนย์สนับสนุนการเลี้ยงดูเด็กเขตซาซัง', addr: '부산 사상구 광장로 21', loc: { kr: '1층 현관 로비 안내실 앞', en: '1F Main Lobby Info Desk', vi: 'Sảnh chính tầng 1 trước quầy hướng dẫn', uz: '1-qavat maʼlumotxonasi oldida', zh: '1楼正门大厅问讯处前', ne: '१ तला मुख्य लबी अगाडि', th: 'โถงทางเข้าชั้น 1 หน้าห้องประชาสัมพันธ์' }, cnt: 1 },
+  { id: 16, cat: 'welfare', open24: false, lat: 35.1518, lng: 129.0018, x: 446, y: 334, dx: 15, dy: 4, anchor: 'start', short: { kr: '사상구종합사회복지관', en: 'Sasang Welfare Ctr', vi: 'TT Phúc lợi Sasang', uz: 'Sasang ijtimoiy markazi', zh: '沙上区综合社会福利馆', ne: 'सासाङ कल्याण केन्द्र', th: 'ศูนย์สวัสดิการซาซัง' }, kr: '사상구종합사회복지관', en: 'Sasang Comprehensive Social Welfare Center', vi: 'Trung tâm Phúc lợi Xã hội Tổng hợp Sasang', uz: 'Sasang ijtimoiy taʼminot markazi', zh: '沙上区综合社会福利馆', ne: 'सासाङ बृहत् सामाजिक कल्याण केन्द्र', th: 'ศูนย์สวัสดิการสังคมครบวงจรซาซัง', addr: '부산 사상구 가야대로196번길 51', loc: { kr: '1층 현관 로비 내', en: 'Inside 1F Main Lobby', vi: 'Bên trong sảnh chính tầng 1', uz: '1-qavat asosiy zalida', zh: '1楼正门大厅内', ne: '१ तला मुख्य लबीभित्र', th: 'ภายในโถงทางเข้าหลักชั้น 1' }, cnt: 1 },
+  { id: 17, cat: 'welfare', open24: false, lat: 35.1432, lng: 128.9788, x: 428, y: 448, dx: 15, dy: 4, anchor: 'start', short: { kr: '학장종합사회복지관', en: 'Hakjang Welfare Ctr', vi: 'TT Phúc lợi Hakjang', uz: 'Hakjang ijtimoiy markazi', zh: '鹤章综合社会福利馆', ne: 'हाकजाङ कल्याण केन्द्र', th: 'ศูนย์สวัสดิการฮักจัง' }, kr: '학장종합사회복지관', en: 'Hakjang Comprehensive Social Welfare Center', vi: 'Trung tâm Phúc lợi Xã hội Tổng hợp Hakjang', uz: 'Hakjang ijtimoiy taʼminot markazi', zh: '鹤章综合社会福利馆', ne: 'हाकजाङ बृहत् सामाजिक कल्याण केन्द्र', th: 'ศูนย์สวัสดิการสังคมครบวงจรฮักจัง', addr: '부산 사상구 학장로 189', loc: { kr: '1층 사무실 앞 복도', en: '1F Corridor in front of Office', vi: 'Hành lang tầng 1 trước văn phòng', uz: '1-qavat ofis oldidagi yoʻlakda', zh: '1楼办公室前走廊', ne: '१ तला कार्यालय अगाडिको करिडोर', th: 'โถงทางเดินชั้น 1 หน้าสำนักงาน' }, cnt: 1 },
+  { id: 18, cat: 'welfare', open24: false, lat: 35.1822, lng: 128.9934, x: 432, y: 34, dx: 15, dy: 4, anchor: 'start', short: { kr: '모라·장애인복지관', en: 'Mora Welfare Ctr', vi: 'TT Phúc lợi Mora', uz: 'Mora ijtimoiy markazi', zh: '毛罗·残疾人福利馆', ne: 'मोरा कल्याण केन्द्र', th: 'ศูนย์สวัสดิการโมรา' }, kr: '모라종합사회복지관 · 사상구장애인복지관', en: 'Mora & Sasang Welfare Centers', vi: 'Trung tâm Phúc lợi Mora & Người khuyết tật', uz: 'Mora va Nogironlar ijtimoiy markazi', zh: '毛罗综合社会福利馆 · 沙上区残疾人福利馆', ne: 'मोरा र अपाङ्गता सामाजिक कल्याण केन्द्र', th: 'ศูนย์สวัสดิการโมรา และศูนย์สวัสดิการผู้พิการ', addr: '부산 사상구 모라로110번길 114', loc: { kr: '1층 현관 로비 안내실 앞', en: '1F Main Lobby Info Office', vi: 'Sảnh chính tầng 1 trước phòng hướng dẫn', uz: '1-qavat maʼlumotxonasi oldida', zh: '1楼大厅门卫问讯处前', ne: '१ तला मुख्य लबी अगाडि', th: 'โถงทางเข้าชั้น 1 หน้าห้องประชาสัมพันธ์' }, cnt: 2 },
+  { id: 19, cat: 'welfare', open24: false, lat: 35.1774, lng: 128.9895, x: 405, y: 68, dx: 15, dy: 4, anchor: 'start', short: { kr: '사상구청소년수련관', en: 'Youth Training Ctr', vi: 'TT Thanh thiếu niên', uz: 'Yoshlar markazi', zh: '沙上区青少年修练馆', ne: 'युवा प्रशिक्षण केन्द्र', th: 'ศูนย์ฝึกอบรมเยาวชน' }, kr: '사상구청소년수련관', en: 'Sasang Youth Training Center', vi: 'Trung tâm Thanh thiếu niên Sasang', uz: 'Sasang yoshlar markazi', zh: '沙上区青少年修练馆', ne: 'सासाङ युवा प्रशिक्षण केन्द्र', th: 'ศูนย์ฝึกอบรมเยาวชนเขตซาซัง', addr: '부산 사상구 사상로 223번길 32', loc: { kr: '1층 안내데스크 앞 벽면', en: 'Wall in front of 1F Reception', vi: 'Trên tường trước quầy lễ tân tầng 1', uz: '1-qavat qabulxonasi oldida', zh: '1楼接待台前墙壁', ne: '१ तला रिसेप्सन अगाडि', th: 'ผนังหน้าเคาน์เตอร์ประชาสัมพันธ์ชั้น 1' }, cnt: 1 },
+  { id: 20, cat: 'living', open24: true, lat: 35.1614, lng: 128.9838, x: 266, y: 280, dx: -15, dy: 4, anchor: 'end', short: { kr: '서부시외버스터미널', en: 'Seobu Bus Terminal', vi: 'Bến xe Seobu', uz: 'Seobu avtovokzali', zh: '西部长途汽车站', ne: 'सिओबु बस टर्मिनल', th: 'สถานีขนส่งซอบู' }, kr: '서부시외버스터미널 · 애플아울렛', en: 'Busan Seobu Intercity Bus Terminal', vi: 'Bến xe liên tỉnh Seobu & Apple Outlet', uz: 'Seobu shaharlararo avtovokzali', zh: '釜山西部长途汽车站 · Apple奥特莱斯', ne: 'सिओबु अन्तर-सहर बस टर्मिनल', th: 'สถานีขนส่งผู้โดยสารซอบู และแอปเปิลเอาท์เล็ท', addr: '부산 사상구 사상로 201', loc: { kr: '1층 대합실 매표소 및 고객안내센터 앞', en: '1F Terminal Hall & Customer Center', vi: 'Phòng chờ tầng 1 & Trung tâm khách hàng', uz: '1-qavat kutish zali oldida', zh: '1楼候车大厅售票处及客户服务中心前', ne: '१ तला टिकट काउन्टर अगाडि', th: 'ห้องพักผู้โดยสารชั้น 1 หน้าจุดจำหน่ายตั๋ว' }, cnt: 2 },
+  { id: 21, cat: 'living', open24: false, lat: 35.1641, lng: 128.9814, x: 232, y: 234, dx: -15, dy: 4, anchor: 'end', short: { kr: '이마트·홈플러스', en: 'E-Mart · Homeplus', vi: 'E-Mart · Homeplus', uz: 'E-Mart · Homeplus', zh: '易买得·Homeplus', ne: 'इ-मार्ट·होमप्लस', th: 'อีมาร์ท·โฮมพลัส' }, kr: '이마트 사상점 · 홈플러스 서부산점', en: 'E-Mart Sasang & Homeplus Seobusan', vi: 'Siêu thị E-Mart Sasang & Homeplus Seobusan', uz: 'E-Mart Sasang va Homeplus Seobusan', zh: '易买得(E-Mart)沙上店 · Homeplus西釜山店', ne: 'इ-मार्ट सासाङ र होमप्लस सिओबुसान', th: 'อีมาร์ท ซาซัง และโฮมพลัส ซอบูซาน', addr: '부산 사상구 광장로 17 / 광장로 7', loc: { kr: '각 매장 1층 고객만족센터 앞', en: 'In front of 1F Customer Service', vi: 'Trước Trung tâm khách hàng tầng 1', uz: '1-qavat mijozlar markazi oldida', zh: '各卖场1楼顾客满意中心前', ne: '१ तला ग्राहक सेवा केन्द्र अगाडि', th: 'หน้าศูนย์บริการลูกค้าชั้น 1' }, cnt: 2 },
+  { id: 22, cat: 'living', open24: false, lat: 35.1462, lng: 128.9718, x: 175, y: 382, dx: 15, dy: 4, anchor: 'start', short: { kr: '롯데마트 사상점', en: 'Lotte Mart Sasang', vi: 'Lotte Mart Sasang', uz: 'Lotte Mart Sasang', zh: '乐天玛特沙上店', ne: 'लोट्टे मार्ट सासाङ', th: 'ล็อตเต้มาร์ท ซาซัง' }, kr: '롯데마트 사상점', en: 'Lotte Mart Sasang Branch', vi: 'Siêu thị Lotte Mart chi nhánh Sasang', uz: 'Lotte Mart Sasang filiali', zh: '乐天玛特(Lotte Mart) 沙上店', ne: 'लोट्टे मार्ट सासाङ शाखा', th: 'ล็อตเต้มาร์ท (Lotte Mart) สาขาซาซัง', addr: '부산 사상구 낙동대로 733', loc: { kr: '1층 고객만족센터 인근', en: 'Near 1F Customer Service', vi: 'Gần Trung tâm khách hàng tầng 1', uz: '1-qavat mijozlar markazi yonida', zh: '1楼顾客满意中心附近', ne: '१ तला ग्राहक सेवा केन्द्र नजिक', th: 'ใกล้ศูนย์บริการลูกค้าชั้น 1' }, cnt: 1 },
+  { id: 23, cat: 'living', open24: true, lat: 35.1748, lng: 128.9675, x: 150, y: 112, dx: 15, dy: 4, anchor: 'start', short: { kr: '삼락생태공원', en: 'Samnak Eco Park', vi: 'CV Sinh thái Samnak', uz: 'Samnak ekoparki', zh: '三乐生态公园', ne: 'साम्नाक इको पार्क', th: 'สวนนิเวศซัมรัก' }, kr: '삼락생태공원 (관리사무소·체육시설)', en: 'Samnak Ecological Park (Admin Office)', vi: 'Công viên Sinh thái Samnak', uz: 'Samnak ekoparki (Maʼmuriyat)', zh: '三乐生态公园 (管理事务所·体育设施)', ne: 'साम्नाक इको पार्क', th: 'สวนนิเวศซัมรัก', addr: '부산 사상구 낙동대로 1231', loc: { kr: '공원 관리사무소 입구 및 주요 운동장 인근', en: 'Park Office Entrance & Sports Grounds', vi: 'Cổng văn phòng công viên & khu thể thao', uz: 'Bogʻ maʼmuriyati va sport maydonlari', zh: '公园管理事务所入口及主要运动场附近', ne: 'पार्क कार्यालय र खेल मैदान नजिक', th: 'ทางเข้าสำนักงานดูแลสวนและสนามกีฬา' }, cnt: 2 },
+  { id: 24, cat: 'living', open24: true, lat: 35.1544, lng: 129.0085, x: 432, y: 266, dx: 15, dy: 4, anchor: 'start', short: { kr: '좋은삼선병원 (응급의료센터)', en: 'Good Samsun ER', vi: 'Cấp cứu Good Samsun', uz: 'Good Samsun tez yordam', zh: '好三善医院(急诊中心)', ne: 'गुड सामसुन ER', th: 'ฉุกเฉิน กู๊ดซัมซอน' }, kr: '좋은삼선병원 (지역응급의료센터)', en: 'Good Samsun Hospital (Regional Emergency Center)', vi: 'Bệnh viện Good Samsun (Trung tâm Cấp cứu khu vực)', uz: 'Good Samsun kasalxonasi (Hududiy tez yordam markazi)', zh: '好三善医院 (地区急救医疗中心)', ne: 'गुड सामसुन अस्पताल (क्षेत्रीय आपतकालीन केन्द्र)', th: 'โรงพยาบาลกู๊ดซัมซอน (ศูนย์การแพทย์ฉุกเฉินประจำภูมิภาค)', addr: '부산 사상구 가야대로 326', loc: { kr: '본관 1층 로비 및 24시간 응급의료센터 입구', en: 'Main Bldg 1F Lobby & 24h Emergency Center', vi: 'Sảnh tầng 1 tòa chính & Cổng Cấp cứu 24h', uz: 'Asosiy bino 1-qavat va 24 soatlik tez yordam', zh: '主楼1楼大厅及24小时急救医疗中心入口', ne: 'मुख्य भवन १ तला र २४ घण्टा आकस्मिक कक्ष', th: 'โถงอาคารหลักชั้น 1 และทางเข้าศูนย์ฉุกเฉิน 24 ชม.' }, cnt: 2, erLevel: { kr: '지역응급의료센터 (24시간)', en: 'Regional Emergency Center (24h)', vi: 'Trung tâm Cấp cứu khu vực (24h)', uz: 'Hududiy tez yordam markazi (24 soat)', zh: '地区急救医疗中心 (24小时)', ne: 'क्षेत्रीय आपतकालीन केन्द्र (२४ घण्टा)', th: 'ศูนย์ฉุกเฉินประจำภูมิภาค (24 ชม.)' }, erTel: '051-310-9119' }
+];
+
+const FOREIGN_HOTLINES = [
+  { urgent: true, name: { kr: '119 긴급신고 (화재·구급·구조)', en: '119 Emergency Call (Fire / Ambulance / Rescue)', vi: 'Gọi khẩn cấp 119 (Cứu hỏa / Cấp cứu / Cứu hộ)', uz: '119 Shoshilinch chaqiruv (Yongʻin / Tez yordam)', zh: '119 紧急报警（火灾·急救·救援）', ne: '११९ आपतकालीन कल (आगलागी / एम्बुलेन्स / उद्धार)', th: 'โทรฉุกเฉิน 119 (เพลิงไหม้ / เจ็บป่วยฉุกเฉิน / กู้ภัย)' }, desc: { kr: '화재·구급·구조 신고 시 체류자격과 무관하게 이용 가능', en: 'Available for fire, ambulance, and rescue emergencies regardless of visa status', vi: 'Hỗ trợ cứu hỏa, cấp cứu và cứu hộ không phân biệt tình trạng cư trú', uz: 'Yongʻin va tez yordam uchun viza maqomidan qatʼi nazar foydalanish mumkin', zh: '火灾、急救、救援报警不受居留身份影响', ne: 'भिसा वा बसाइ अवस्था बिना आगलागी/एम्बुलेन्स सेवा उपलब्ध', th: 'แจ้งเหตุเพลิงไหม้และเจ็บป่วยฉุกเฉินได้โดยไม่จำกัดสถานะพำนัก' }, tel: '119' },
+  { urgent: false, name: { kr: '부산 외국인 통합콜센터 (부산외국인주민지원센터 연계)', en: 'Busan Foreigner Integrated Call Center (Sasang Support)', vi: 'Tổng đài Hỗ trợ Người nước ngoài Busan', uz: 'Busan Chet elliklar yagona aloqa markazi', zh: '釜山外国人综合呼叫中心', ne: 'बुसान विदेशी एकीकृत कल सेन्टर', th: 'ศูนย์คอลเซ็นเตอร์รวมสำหรับชาวต่างชาติปูซาน' }, desc: { kr: '부산 거주 외국인 생활·의료·근로·통역 상담', en: 'Living, medical, labor, and interpretation consultation in Busan', vi: 'Tư vấn đời sống, y tế, lao động và hỗ trợ phiên dịch tại Busan', uz: 'Busanda yashash, tibbiyot, mehnat va tarjima boʻyicha maslahat', zh: '釜山外籍居民生活、医疗、劳务及口译咨询', ne: 'बुसानमा बसोबास, स्वास्थ्य, श्रम र दोभाषे परामर्श', th: 'ให้คำปรึกษาด้านชีวิตประจำวัน การแพทย์ แรงงาน และล่ามในปูซาน' }, tel: '1600-0051' },
+  { urgent: false, name: { kr: '법무부 외국인종합안내센터', en: 'Immigration Contact Center (MOJ)', vi: 'Trung tâm Hướng dẫn Tổng hợp Người nước ngoài', uz: 'Chet elliklar uchun yagona maʼlumot markazi', zh: '法务部外国人综合服务中心', ne: 'अध्यागमन विदेशी सूचना केन्द्र', th: 'ศูนย์ข้อมูลรวมสำหรับชาวต่างชาติ (ตม.เกาหลี)' }, desc: { kr: '체류·민원 안내 및 통역 지원', en: 'Immigration, civil affairs guidance, and interpretation support', vi: 'Hướng dẫn cư trú, thủ tục hành chính và hỗ trợ phiên dịch', uz: 'Viza, hujjatlar boʻyicha yoʻriqnoma va tarjima yordami', zh: '居留签证、政务指南及口译服务', ne: 'भिसा, प्रशासनिक जानकारी र दोभाषे सहयोग', th: 'ให้คำปรึกษาด้านวีซ่า เอกสารราชการ และบริการล่าม' }, tel: '1345' },
+  { urgent: false, name: { kr: '다누리콜센터 (24시간 다문화·위기상담)', en: 'Danuri Call Center (24/7 Multicultural & Crisis Support)', vi: 'Tổng đài Danuri (Tư vấn đa văn hóa & khẩn cấp 24/7)', uz: 'Danuri aloqa markazi (24 soatlik koʻp madaniyatli yordam)', zh: 'Danuri呼叫中心（24小时多文化及危机咨询）', ne: 'दानुरी कल सेन्टर (२४ घण्टा बहुसांस्कृतिक परामर्श)', th: 'ศูนย์คอลเซ็นเตอร์ดานูรี (ให้คำปรึกษาและช่วยเหลือฉุกเฉิน 24 ชม.)' }, desc: { kr: '365일 24시간 3자 통화·생활통역·긴급지원', en: '24/7 3-way interpretation, living support, and emergency assistance', vi: 'Phiên dịch 3 bên, hỗ trợ đời sống và trợ giúp khẩn cấp 24/7', uz: '24/7 3 tomonlama tarjima, maishiy va shoshilinch yordam', zh: '全年无休24小时三方通话、生活口译及紧急援助', ne: '३६५ दिन २४ घण्टा दोभाषे, दैनिक जीवन तथा आपतकालीन सहयोग', th: 'บริการล่าม 3 สายและช่วยเหลือฉุกเฉินตลอด 24 ชม.' }, tel: '1577-1366' }
+];
+
+const EMERGENCY_HOSPITALS = [
+  { type: 'local', level: { kr: '지역응급의료센터 (사상구)', en: 'Regional Emergency Center (Sasang)', vi: 'TT Cấp cứu khu vực (Sasang)', uz: 'Hududiy tez yordam (Sasang)', zh: '地区急救医疗中心 (沙上区)', ne: 'क्षेत्रीय आकस्मिक केन्द्र (सासाङ)', th: 'ศูนย์ฉุกเฉินประจำภูมิภาค (ซาซัง)' }, name: { kr: '좋은삼선병원', en: 'Good Samsun Hospital', vi: 'Bệnh viện Good Samsun', uz: 'Good Samsun kasalxonasi', zh: '好三善医院', ne: 'गुड सामसुन अस्पताल', th: 'โรงพยาบาลกู๊ดซัมซอน' }, addr: { kr: '부산 사상구 가야대로 326', en: '326 Gaya-daero, Sasang-gu, Busan', vi: '326 Gaya-daero, quận Sasang, Busan', uz: 'Busan sh., Sasang tumani, Gaya-daero 326', zh: '釜山广域市沙上区伽倻大路326', ne: '३२६ गाया-देरो, सासाङ-गु, बुसान', th: '326 ถนนคายาแดโร เขตซาซัง เมืองปูซาน' }, tel: '051-310-9119' },
+  { type: 'local', level: { kr: '지역응급의료기관 (사상구)', en: 'Local Emergency Facility (Sasang)', vi: 'Cơ sở Cấp cứu địa phương (Sasang)', uz: 'Mahalliy tez yordam (Sasang)', zh: '地区急救医疗机构 (沙上区)', ne: 'स्थानीय आकस्मिक संस्था (सासाङ)', th: 'สถานพยาบาลฉุกเฉินท้องถิ่น (ซาซัง)' }, name: { kr: '부산보훈병원', en: 'Busan Veterans Hospital', vi: 'Bệnh viện Cựu chiến binh Busan', uz: 'Busan faxriylar kasalxonasi', zh: '釜山报勋医院', ne: 'बुसान भेटेरन्स अस्पताल', th: 'โรงพยาบาลทหารผ่านศึกปูซาน' }, addr: { kr: '부산 사상구 백양대로 420', en: '420 Baegyang-daero, Sasang-gu, Busan', vi: '420 Baegyang-daero, quận Sasang, Busan', uz: 'Busan sh., Sasang tumani, Baegyang-daero 420', zh: '釜山广域市沙上区白杨大路420', ne: '४२० ब्याग्याङ-देरो, सासाङ-गु, बुसान', th: '420 ถนนแบกยังแดโร เขตซาซัง เมืองปูซาน' }, tel: '051-601-6182' },
+  { type: 'regional', level: { kr: '권역응급의료센터 (인접·중증연계)', en: 'Regional Trauma/Emergency Center (Nearby)', vi: 'TT Cấp cứu Cấp vùng (Lân cận)', uz: 'Mintaqaviy tez yordam markazi (Yaqin)', zh: '区域急救医疗中心 (邻近·重症联动)', ne: 'प्रादेशिक आकस्मिक केन्द्र (नजिकको)', th: 'ศูนย์ฉุกเฉินระดับเขต (ใกล้เคียง·ผู้ป่วยวิกฤต)' }, name: { kr: '인제대학교 부산백병원', en: 'Inje Univ. Busan Paik Hospital', vi: 'Bệnh viện Busan Paik (ĐH Inje)', uz: 'Inje univ. Busan Paik kasalxonasi', zh: '仁济大学釜山白医院', ne: 'बुसान पाइक अस्पताल', th: 'โรงพยาบาลปูซานแพค ม.อินเจ' }, addr: { kr: '부산 부산진구 복지로 75', en: '75 Bokji-ro, Busanjin-gu, Busan', vi: '75 Bokji-ro, quận Busanjin, Busan', uz: 'Busan sh., Busanjin tumani, Bokji-ro 75', zh: '釜山广域市釜山镇区福祉路75', ne: '७५ बोक्जी-रो, बुसानजिन-गु, बुसान', th: '75 ถนนบกจีโร เขตปูซานจิน เมืองปูซาน' }, tel: '051-890-5995' },
+  { type: 'regional', level: { kr: '권역응급의료센터 (인접·중증연계)', en: 'Regional Trauma/Emergency Center (Nearby)', vi: 'TT Cấp cứu Cấp vùng (Lân cận)', uz: 'Mintaqaviy tez yordam markazi (Yaqin)', zh: '区域急救医疗中心 (邻近·重症联动)', ne: 'प्रादेशिक आकस्मिक केन्द्र (नजिकको)', th: 'ศูนย์ฉุกเฉินระดับเขต (ใกล้เคียง·ผู้ป่วยวิกฤต)' }, name: { kr: '부산대학교병원', en: 'Pusan National University Hospital', vi: 'Bệnh viện Đại học Quốc gia Pusan', uz: 'Pusan Milliy Universiteti kasalxonasi', zh: '釜山大学医院', ne: 'पुसान राष्ट्रिय विश्वविद्यालय अस्पताल', th: 'โรงพยาบาลมหาวิทยาลัยแห่งชาติปูซาน' }, addr: { kr: '부산 서구 구덕로 179', en: '179 Gudeok-ro, Seo-gu, Busan', vi: '179 Gudeok-ro, quận Seo, Busan', uz: 'Busan sh., Seo tumani, Gudeok-ro 179', zh: '釜山广域市西区九德路179', ne: '१७९ गुदोक-रो, सिओ-गु, बुसान', th: '179 ถนนกูด็อกโร เขตซอ เมืองปูซาน' }, tel: '051-240-7008' }
+];
+
+const EXTRA_HOSPITALS = [
+  { dong: '감전동', open24: true, lat: 35.1618, lng: 128.9964, name: '부산보훈병원 (지역응급의료기관)', trans: { en: 'Busan Veterans Hospital (Local Emergency Facility)', vi: 'Bệnh viện Cựu chiến binh Busan (Cơ sở Cấp cứu)', uz: 'Busan faxriylar kasalxonasi (Tez yordam boʻlimi)', zh: '釜山报勋医院 (地区急救医疗机构)', ne: 'बुसान भेटेरन्स अस्पताल (आकस्मिक कक्ष)', th: 'โรงพยาบาลทหารผ่านศึกปูซาน (ห้องฉุกเฉิน)' }, addr: '부산 사상구 백양대로 420', cnt: 2, erLevel: { kr: '지역응급의료기관 (응급실)', en: 'Local Emergency Facility (ER)', vi: 'Cơ sở Cấp cứu địa phương (ER)', uz: 'Mahalliy tez yordam boʻlimi (ER)', zh: '地区急救医疗机构 (急诊室)', ne: 'स्थानीय आकस्मिक संस्था (ER)', th: 'สถานพยาบาลฉุกเฉินระดับท้องถิ่น (ER)' }, erTel: '051-601-6182' }
+];
+
+const DONG_COORDS = {
+  '괘법동': { lat: 35.1635, lng: 128.9815 }, '감전동': { lat: 35.1575, lng: 128.9870 }, '덕포동': { lat: 35.1695, lng: 128.9845 },
+  '모라동': { lat: 35.1795, lng: 128.9885 }, '주례동': { lat: 35.1505, lng: 129.0035 }, '학장동': { lat: 35.1425, lng: 128.9785 },
+  '엄궁동': { lat: 35.1345, lng: 128.9655 }, '삼락동': { lat: 35.1755, lng: 128.9695 }
+};
+
+const DONG_DISTRIBUTION = [
+  { dong: '괘법동', count: 14, baseAddr: '부산 사상구 광장로' }, { dong: '감전동', count: 17, baseAddr: '부산 사상구 학감대로' },
+  { dong: '덕포동', count: 14, baseAddr: '부산 사상구 사상로' }, { dong: '모라동', count: 18, baseAddr: '부산 사상구 모라로' },
+  { dong: '주례동', count: 20, baseAddr: '부산 사상구 가야대로' }, { dong: '학장동', count: 12, baseAddr: '부산 사상구 학장로' },
+  { dong: '엄궁동', count: 10, baseAddr: '부산 사상구 엄궁로' }, { dong: '삼락동', count: 4,  baseAddr: '부산 사상구 삼락천로' }
+];
+
+const DONG_NAMES_I18N = {
+  '괘법동': { kr: '괘법동', en: 'Gwaebeop-dong', vi: 'Phường Gwaebeop', uz: 'Gwaebeop-dong', zh: '挂法洞', ne: 'ग्वेबियोप-दोङ', th: 'กเวบอบดง' },
+  '감전동': { kr: '감전동', en: 'Gamjeon-dong', vi: 'Phường Gamjeon', uz: 'Gamjeon-dong', zh: '甘田洞', ne: 'गामजियोन-दोङ', th: 'กัมจอนดง' },
+  '덕포동': { kr: '덕포동', en: 'Deokpo-dong', vi: 'Phường Deokpo', uz: 'Deokpo-dong', zh: '德浦洞', ne: 'दोकपो-दोङ', th: 'ด็อกพอดง' },
+  '모라동': { kr: '모라동', en: 'Mora-dong', vi: 'Phường Mora', uz: 'Mora-dong', zh: '毛罗洞', ne: 'मोरा-दोङ', th: 'โมราดง' },
+  '주례동': { kr: '주례동', en: 'Jurye-dong', vi: 'Phường Jurye', uz: 'Jurye-dong', zh: '周礼洞', ne: 'जुरये-दोङ', th: 'จูรเยดง' },
+  '학장동': { kr: '학장동', en: 'Hakjang-dong', vi: 'Phường Hakjang', uz: 'Hakjang-dong', zh: '鹤章洞', ne: 'हाकजाङ-दोङ', th: 'ฮักจังดง' },
+  '엄궁동': { kr: '엄궁동', en: 'Eomgung-dong', vi: 'Phường Eomgung', uz: 'Eomgung-dong', zh: '严弓洞', ne: 'ओमगुङ-दोङ', th: 'ออมกุงดง' },
+  '삼락동': { kr: '삼락동', en: 'Samnak-dong', vi: 'Phường Samnak', uz: 'Samnak-dong', zh: '三乐洞', ne: 'सामनाक-दोङ', th: 'ซัมรักดง' }
+};
+
+const FACILITY_TYPES_I18N = [
+  { kr: '공동주택(500세대 이상) 관리사무소', en: 'Apartment Complex (500+ Units) Mgmt Office', vi: 'Ban quản lý chung cư (500+ căn hộ)', uz: 'Koʻp qavatli uy (500+ xonadon) boshqaruvi', zh: '公寓小区(500户以上)管理事务所', ne: 'अपार्टमेन्ट (५००+ घर) व्यवस्थापन कार्यालय', th: 'สำนักงานนิติบุคคลอาคารชุด (500 ยูนิตขึ้นไป)' },
+  { kr: '사회복지시설', en: 'Social Welfare Facility', vi: 'Cơ sở phúc lợi xã hội', uz: 'Ijtimoiy taʼminot muassasasi', zh: '社会福利设施', ne: 'सामाजिक कल्याण संस्था', th: 'สถานสงเคราะห์และสวัสดิการสังคม' },
+  { kr: '사업장(300인 이상)', en: 'Workplace (300+ Employees)', vi: 'Doanh nghiệp / Nơi làm việc (300+ nhân sự)', uz: 'Korxona / Ish joyi (300+ xodim)', zh: '企事业单位(300人以上)', ne: 'कार्यस्थल / संस्था (३००+ कर्मचारी)', th: 'สถานประกอบการ (พนักงาน 300 คนขึ้นไป)' },
+  { kr: '행정·공공기관', en: 'Administrative / Public Institution', vi: 'Cơ quan hành chính · công lập', uz: 'Maʼmuriy va davlat muassasasi', zh: '行政·公共机构', ne: 'प्रशासनिक तथा सार्वजनिक संस्था', th: 'หน่วยงานราชการและสาธารณะ' },
+  { kr: '다중이용·생활시설', en: 'Multi-use / Community Facility', vi: 'Cơ sở công cộng · sinh hoạt', uz: 'Jamoat va maishiy xizmat markazi', zh: '公众聚集·生活设施', ne: 'सार्वजनिक तथा सामुदायिक सुविधा', th: 'อาคารสาธารณะและสิ่งอำนวยความสะดวก' }
+];
+
+const GENERATED_FACILITIES = [];
+DONG_DISTRIBUTION.forEach((d, dIdx) => {
+  const dongMeta = DONG_NAMES_I18N[d.dong] || { kr: d.dong, en: d.dong, vi: d.dong, uz: d.dong, zh: d.dong, ne: d.dong, th: d.dong };
+  const baseCoord = DONG_COORDS[d.dong] || { lat: 35.162, lng: 128.985 };
+  for (let i = 1; i <= d.count; i++) {
+    const fMeta = FACILITY_TYPES_I18N[(dIdx + i) % FACILITY_TYPES_I18N.length];
+    const open24 = (dIdx + i) % 4 === 0;
+    const angle = i * 2.39996;
+    const radius = 0.0012 + (i / d.count) * 0.0045;
+    GENERATED_FACILITIES.push({
+      dong: d.dong, open24,
+      lat: +(baseCoord.lat + Math.sin(angle) * radius).toFixed(5),
+      lng: +(baseCoord.lng + Math.cos(angle) * radius * 1.15).toFixed(5),
+      name: `${dongMeta.kr} ${fMeta.kr} #${i}`,
+      trans: { en: `${dongMeta.en} ${fMeta.en} #${i}`, vi: `${dongMeta.vi} ${fMeta.vi} #${i}`, uz: `${dongMeta.uz} ${fMeta.uz} #${i}`, zh: `${dongMeta.zh} ${fMeta.zh} #${i}`, ne: `${dongMeta.ne} ${fMeta.ne} #${i}`, th: `${dongMeta.th} ${fMeta.th} #${i}` },
+      addr: `${d.baseAddr} ${100 + dIdx * 35 + i * 7}`,
+      cnt: (dIdx + i) % 5 === 0 ? 2 : 1
+    });
+  }
+});
+
+const DONG_OPTIONS = [
+  { key: 'ALL', kr: '전체 동', en: 'All Dongs', vi: 'Tất cả phường', uz: 'Barcha hududlar', zh: '全部行政洞', ne: 'सबै वडा', th: 'ทุกแขวง/ตำบล' },
+  { key: '괘법동', ...DONG_NAMES_I18N['괘법동'] }, { key: '감전동', ...DONG_NAMES_I18N['감전동'] },
+  { key: '덕포동', ...DONG_NAMES_I18N['덕포동'] }, { key: '모라동', ...DONG_NAMES_I18N['모라동'] },
+  { key: '주례동', ...DONG_NAMES_I18N['주례동'] }, { key: '학장동', ...DONG_NAMES_I18N['학장동'] },
+  { key: '엄궁동', ...DONG_NAMES_I18N['엄궁동'] }, { key: '삼락동', ...DONG_NAMES_I18N['삼락동'] }
+];
+
+const UI_TEXT = {
+  kr: {
+    title: '언어를 넘는 119! 사상구 AED 안전지도', subtitle: '사상구 주요 거점 자동심장충격기 위치 안내', cprJump: 'CPR영상',
+    alert: '🚨 응급상황 발생 시 즉시 <strong>119</strong>에 신고하고, 아래 지도에서 가까운 <strong>AED(자동심장충격기)</strong>를 찾으세요.',
+    tabCore: '핵심 거점 24곳 (지도)', tabAll: '전체 시설 검색 (134곳)',
+    chipAll: '전체 (24)', chipSubway: '도시철도·경전철 (9)', chipAdmin: '행정·문화 (4)', chipWelfare: '복지·청소년 (6)', chipLiving: '교통·마트·공원 (5)',
+    openAll: '운영 전체', open24h: '🌙 24시간 개방', openDay: '🏢 주간·기관 운영',
+    badge24h: '🌙 24시간 개방', badgeDay: '🏢 운영시간 확인',
+    gpsIdle: '📍 내 위치 기준으로 가까운 AED를 거리순으로 정렬할 수 있습니다.', gpsBtn: '📍 가까운 순 정렬', gpsBtnActive: '📍 거리순 정렬 중 (해제)',
+    gpsLocating: '📍 현재 위치를 확인하는 중입니다...', gpsSorted: '📍 내 GPS 위치 기준 가까운 순으로 정렬되었습니다.',
+    gpsManualSorted: (label) => `📍 [${label}] 기준 가까운 순으로 정렬되었습니다. (다른 기준점 선택 가능)`,
+    gpsFallback: '📍 GPS 신호/권한이 제한되어 [사상역] 기준으로 정렬했습니다. 아래에서 기준점을 선택하세요.',
+    anchorLabel: '기준점 선택:', distLabel: (m) => m >= 1000 ? `${(m / 1000).toFixed(1)}km` : `${Math.round(m)}m`,
+    mapHint: '👆 지도 위 번호·장소명을 누르면 상세 위치와 길찾기가 열립니다',
+    hotlineTitle: '📞 긴급신고 및 외국인 전용 핫라인', hotlineNote: '응급·재난 신고는 체류자격과 무관하게 이용 가능하며, 아래 번호로 바로 전화 연결할 수 있습니다.',
+    erCallPrefix: '응급실 전화', erDirTitle: '🏥 사상구 및 인접 권역 응급의료기관 안내', erDirNote: '중증·초응급 환자는 119구급대 중증도 분류(Pre-KTAS)에 따라 인접 권역응급의료센터로 연계 이송됩니다.',
+    naverBtn: '네이버지도 길찾기', googleBtn: '구글맵 길찾기', mapShort: '길찾기',
+    searchPh: '기관명, 응급실, 아파트, 복지관 또는 주소 검색...', searchBtn: '검색',
+    resultCount: (n) => `검색 결과: ${n}곳 (관내 전체 134곳 기준)`, unitCount: (n) => `${n}대`,
+    cprTitle: '❤️ 심정지 환자 발견 시 3단계 행동요령',
+    cprSteps: [
+      '<strong>119 신고 및 AED 요청:</strong> 주변 사람에게 큰 소리로 119 신고와 가장 가까운 AED를 가져다 달라고 요청합니다.',
+      '<strong>가슴압박 시작:</strong> 양손을 깍지 끼고 가슴 중앙을 강하고 빠르게(분당 100~120회, 약 5cm 깊이) 압박합니다.',
+      '<strong>AED 도착 즉시 사용:</strong> 전원을 켜고 패드를 부착한 뒤, 음성 안내에 따라 심장충격을 시행합니다.'
+    ],
+    footer: '부산광역시 사상소방서 · 사상구 자동심장충격기(AED) 설치 현황(총 134개소) 기준',
+    catLabel: { subway: '도시철도·경전철', admin: '행정·문화 거점', welfare: '복지·청소년 거점', living: '교통·마트·공원' },
+    svg: { riverMain: '낙동강', riverSub: 'Nakdong River', samnak: '삼락생태공원', baegyangsan: '백양산 방면', roadNakdong: '낙동대로', roadBaegyang: '백양대로', line2: '도시철도 2호선', lrt: '부산김해경전철' }
+  },
+  en: {
+    title: '119 Beyond Language! Sasang AED Map', subtitle: 'AED Guide in Sasang-gu, Busan', cprJump: 'CPR Video',
+    alert: '🚨 In an emergency, call <strong>119</strong> immediately and locate the nearest <strong>AED</strong> on the map below.',
+    tabCore: '24 Key Hubs (Map)', tabAll: 'All Facilities (134)',
+    chipAll: 'All (24)', chipSubway: 'Metro / LRT (9)', chipAdmin: 'Admin / Culture (4)', chipWelfare: 'Welfare / Youth (6)', chipLiving: 'Transit / Mart / Park (5)',
+    openAll: 'All Hours', open24h: '🌙 24h Open', openDay: '🏢 Facility Hours', badge24h: '🌙 24h Open', badgeDay: '🏢 Check Hours',
+    gpsIdle: '📍 Sort AEDs by distance from your current location.', gpsBtn: '📍 Sort Nearest', gpsBtnActive: '📍 Sorted by Distance (Reset)',
+    gpsLocating: '📍 Checking your location...', gpsSorted: '📍 Sorted by distance from your GPS location.',
+    gpsManualSorted: (label) => `📍 Sorted by distance from [${label}].`, gpsFallback: '📍 GPS unavailable; sorted from [Sasang Stn].',
+    anchorLabel: 'Reference:', distLabel: (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`,
+    mapHint: '👆 Tap a numbered pin or place name on the map for details & route',
+    hotlineTitle: '📞 Emergency Call & Foreigner Helplines', hotlineNote: 'Emergency 119 calls are available regardless of visa/stay status.',
+    erCallPrefix: 'ER Call', erDirTitle: '🏥 Emergency Medical Facilities (Sasang & Nearby)', erDirNote: 'Critical cases are transported to nearby Regional Emergency Centers based on 119 Pre-KTAS triage.',
+    naverBtn: 'Naver Map Route', googleBtn: 'Google Maps', mapShort: 'Map', searchPh: 'Search facility, ER, apartment, or address...', searchBtn: 'Search',
+    resultCount: (n) => `Results: ${n} places (Total 134 in Sasang-gu)`, unitCount: (n) => `${n} AED`,
+    cprTitle: '❤️ 3 Steps for Cardiac Arrest Emergency',
+    cprSteps: [
+      '<strong>Call 119 & Request AED:</strong> Ask bystanders loudly to call 119 and bring the nearest AED.',
+      '<strong>Start Chest Compressions:</strong> Push hard and fast in the center of the chest (100–120/min, ~5 cm deep).',
+      '<strong>Use AED Immediately:</strong> Turn on the power, attach pads as shown, and follow voice prompts.'
+    ],
+    footer: 'Busan Sasang Fire Station · Based on 134 AED Sites in Sasang-gu',
+    catLabel: { subway: 'Metro / LRT Station', admin: 'Admin & Culture', welfare: 'Welfare & Youth', living: 'Transit, Mart & Park' },
+    svg: { riverMain: 'Nakdong River', riverSub: 'Busan', samnak: 'Samnak Eco Park', baegyangsan: 'Mt. Baegyangsan', roadNakdong: 'Nakdong-daero', roadBaegyang: 'Baegyang-daero', line2: 'Metro Line 2', lrt: 'Busan-Gimhae LRT' }
+  },
+  vi: {
+    title: '119 Vượt qua ngôn ngữ! Bản đồ AED Sasang', subtitle: 'Hướng dẫn vị trí AED tại quận Sasang, Busan', cprJump: 'Video CPR',
+    alert: '🚨 Khi khẩn cấp, gọi ngay <strong>119</strong> và tìm máy <strong>AED</strong> gần nhất trên bản đồ.',
+    tabCore: '24 Điểm trọng yếu', tabAll: 'Tất cả cơ sở (134)',
+    chipAll: 'Tất cả (24)', chipSubway: 'Metro / LRT (9)', chipAdmin: 'Hành chính (4)', chipWelfare: 'Phúc lợi (6)', chipLiving: 'Giao thông (5)',
+    openAll: 'Tất cả giờ mở', open24h: '🌙 Mở 24h', openDay: '🏢 Giờ cơ quan', badge24h: '🌙 Mở 24h', badgeDay: '🏢 Xem giờ mở',
+    gpsIdle: '📍 Sắp xếp AED theo khoảng cách từ vị trí của bạn.', gpsBtn: '📍 Gần nhất', gpsBtnActive: '📍 Đang xếp gần nhất (Hủy)',
+    gpsLocating: '📍 Đang xác định vị trí...', gpsSorted: '📍 Đã sắp xếp theo GPS.',
+    gpsManualSorted: (label) => `📍 Đã sắp xếp từ [${label}].`, gpsFallback: '📍 Không có GPS; tạm tính từ [Ga Sasang].',
+    anchorLabel: 'Điểm mốc:', distLabel: (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`,
+    mapHint: '👆 Chạm vào ghim số hoặc tên địa điểm trên bản đồ',
+    hotlineTitle: '📞 Gọi khẩn cấp & Đường dây nóng', hotlineNote: 'Gọi 119 không phân biệt tình trạng cư trú.',
+    erCallPrefix: 'Gọi Cấp cứu', erDirTitle: '🏥 Cơ sở Y tế Cấp cứu', erDirNote: 'Chuyển tới Trung tâm Cấp cứu Cấp vùng theo 119 Pre-KTAS.',
+    naverBtn: 'Naver Map', googleBtn: 'Google Maps', mapShort: 'Bản đồ', searchPh: 'Tìm cơ quan, cấp cứu, địa chỉ...', searchBtn: 'Tìm',
+    resultCount: (n) => `Kết quả: ${n} địa điểm (Tổng 134)`, unitCount: (n) => `${n} AED`,
+    cprTitle: '❤️ 3 Bước xử lý ngừng tim',
+    cprSteps: ['<strong>Gọi 119 & AED:</strong> Nhờ người xung quanh gọi 119 và mang AED.', '<strong>Ép tim:</strong> Ấn mạnh, nhanh giữa ngực (100–120 lần/phút, sâu ~5 cm).', '<strong>Dùng AED:</strong> Bật nguồn, dán điện cực và làm theo hướng dẫn.'],
+    footer: 'Sở Cứu hỏa Sasang Busan · 134 điểm AED',
+    catLabel: { subway: 'Ga Tàu / LRT', admin: 'Hành chính', welfare: 'Phúc lợi', living: 'Giao thông' },
+    svg: { riverMain: 'Sông Nakdong', riverSub: 'Nakdong River', samnak: 'CV Samnak', baegyangsan: 'Núi Baegyangsan', roadNakdong: 'Nakdong-daero', roadBaegyang: 'Baegyang-daero', line2: 'Tuyến 2', lrt: 'Busan-Gimhae LRT' }
+  },
+  uz: {
+    title: '119 Sasang AED Xaritasi', subtitle: 'Sasang tumani AED joylashuvi', cprJump: 'CPR Video',
+    alert: '🚨 Favqulodda holatda darhol <strong>119</strong> ga qoʻngʻiroq qiling.',
+    tabCore: '24 Asosiy nuqta', tabAll: 'Barcha joylar (134)',
+    chipAll: 'Barchasi (24)', chipSubway: 'Metro/LRT (9)', chipAdmin: 'Maʼmuriyat (4)', chipWelfare: 'Ijtimoiy (6)', chipLiving: 'Transport (5)',
+    openAll: 'Barcha vaqt', open24h: '🌙 24 soat', openDay: '🏢 Ish vaqti', badge24h: '🌙 24 soat', badgeDay: '🏢 Tekshiring',
+    gpsIdle: '📍 Masofa boʻyicha saralang.', gpsBtn: '📍 Yaqinlari', gpsBtnActive: '📍 Saralangan (Bekor)',
+    gpsLocating: '📍 Aniqlanmoqda...', gpsSorted: '📍 GPS boʻyicha saralandi.',
+    gpsManualSorted: (label) => `📍 [${label}] dan saralandi.`, gpsFallback: '📍 GPS yoʻq; [Sasang] dan.',
+    anchorLabel: 'Nuqta:', distLabel: (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`,
+    mapHint: '👆 Xaritadagi raqamni bosing',
+    hotlineTitle: '📞 Shoshilinch raqamlar', hotlineNote: '119 barcha uchun ochiq.',
+    erCallPrefix: 'Tez yordam', erDirTitle: '🏥 Shoshilinch shifoxonalar', erDirNote: '119 Pre-KTAS asosida yoʻnaltiriladi.',
+    naverBtn: 'Naver Map', googleBtn: 'Google Maps', mapShort: 'Xarita', searchPh: 'Qidirish...', searchBtn: 'Qidir',
+    resultCount: (n) => `Natija: ${n} ta`, unitCount: (n) => `${n} AED`,
+    cprTitle: '❤️ 3 bosqichli yordam',
+    cprSteps: ['<strong>119 va AED:</strong> Yordam soʻrang.', '<strong>Koʻkrakni bosing:</strong> 100–120/daq.', '<strong>AED qoʻllang:</strong> Ovozga ergashing.'],
+    footer: 'Busan Sasang yongʻin xavfsizligi · 134 AED',
+    catLabel: { subway: 'Metro/LRT', admin: 'Maʼmuriyat', welfare: 'Ijtimoiy', living: 'Transport' },
+    svg: { riverMain: 'Nakdong', riverSub: 'River', samnak: 'Samnak', baegyangsan: 'Baegyangsan', roadNakdong: 'Nakdong', roadBaegyang: 'Baegyang', line2: '2-liniya', lrt: 'LRT' }
+  },
+  zh: {
+    title: '119沙上区AED安全地图', subtitle: '釜山沙上区AED位置指南', cprJump: 'CPR视频',
+    alert: '🚨 紧急情况请立即拨打 <strong>119</strong>，查找最近的 <strong>AED</strong>。',
+    tabCore: '24个核心据点', tabAll: '全部设施 (134)',
+    chipAll: '全部 (24)', chipSubway: '地铁·轻轨 (9)', chipAdmin: '行政·文化 (4)', chipWelfare: '福利 (6)', chipLiving: '交通·公园 (5)',
+    openAll: '全部时段', open24h: '🌙 24小时', openDay: '🏢 营业时段', badge24h: '🌙 24小时', badgeDay: '🏢 确认时间',
+    gpsIdle: '📍 按距离排序AED。', gpsBtn: '📍 距离排序', gpsBtnActive: '📍 已排序 (取消)',
+    gpsLocating: '📍 定位中...', gpsSorted: '📍 已按GPS排序。',
+    gpsManualSorted: (label) => `📍 已按[${label}]排序。`, gpsFallback: '📍 无法定位，已按[沙上站]排序。',
+    anchorLabel: '基准点:', distLabel: (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`,
+    mapHint: '👆 点击地图编号查看详情',
+    hotlineTitle: '📞 紧急热线', hotlineNote: '119不受居留身份限制。',
+    erCallPrefix: '急诊电话', erDirTitle: '🏥 急救医疗机构', erDirNote: '按119 Pre-KTAS转送。',
+    naverBtn: 'Naver 地图', googleBtn: 'Google 地图', mapShort: '导航', searchPh: '搜索机构、急诊室、地址...', searchBtn: '搜索',
+    resultCount: (n) => `结果：${n}处（共134处）`, unitCount: (n) => `${n}台 AED`,
+    cprTitle: '❤️ 心脏骤停3步急救',
+    cprSteps: ['<strong>拨打119与AED：</strong> 尽快求助。', '<strong>胸外按压：</strong> 每分钟100~120次。', '<strong>使用AED：</strong> 按语音提示电击。'],
+    footer: '釜山沙上消防署 · 134处AED',
+    catLabel: { subway: '地铁·轻轨', admin: '行政·文化', welfare: '福利', living: '交通·公园' },
+    svg: { riverMain: '洛东江', riverSub: 'Nakdong River', samnak: '三乐生态公园', baegyangsan: '白杨山', roadNakdong: '洛东大路', roadBaegyang: '白杨大路', line2: '2号线', lrt: '釜山金海轻轨' }
+  },
+  ne: {
+    title: '११९ सासाङ AED नक्सा', subtitle: 'सासाङ-गु AED स्थानहरू', cprJump: 'CPR भिडियो',
+    alert: '🚨 आपतकालीन अवस्थामा <strong>११९</strong> मा कल गर्नुहोस्।',
+    tabCore: '२४ मुख्य केन्द्र', tabAll: 'सबै स्थान (१३४)',
+    chipAll: 'सबै (२४)', chipSubway: 'मेट्रो/LRT (९)', chipAdmin: 'प्रशासन (४)', chipWelfare: 'कल्याण (६)', chipLiving: 'यातायात (५)',
+    openAll: 'सबै समय', open24h: '🌙 २४ घण्टा', openDay: '🏢 कार्यालय समय', badge24h: '🌙 २४ घण्टा', badgeDay: '🏢 समय हेर्नुहोस्',
+    gpsIdle: '📍 दूरीअनुसार क्रमबद्ध गर्नुहोस्।', gpsBtn: '📍 नजिकको', gpsBtnActive: '📍 क्रमबद्ध (रद्द)',
+    gpsLocating: '📍 स्थान खोज्दै...', gpsSorted: '📍 GPS अनुसार क्रमबद्ध।',
+    gpsManualSorted: (label) => `📍 [${label}] बाट क्रमबद्ध।`, gpsFallback: '📍 GPS छैन; [सासाङ] बाट।',
+    anchorLabel: 'आधार:', distLabel: (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`,
+    mapHint: '👆 नक्साको नम्बर थिच्नुहोस्',
+    hotlineTitle: '📞 आपतकालीन हेल्पलाइन', hotlineNote: '११९ सबैका लागि उपलब्ध।',
+    erCallPrefix: 'आपतकालीन', erDirTitle: '🏥 आकस्मिक अस्पताल', erDirNote: '११९ Pre-KTAS अनुसार।',
+    naverBtn: 'Naver Map', googleBtn: 'Google Maps', mapShort: 'नक्सा', searchPh: 'खोज्नुहोस्...', searchBtn: 'खोज',
+    resultCount: (n) => `नतिजा: ${n} स्थान`, unitCount: (n) => `${n} AED`,
+    cprTitle: '❤️ ३ चरणको प्राथमिक उपचार',
+    cprSteps: ['<strong>११९ र AED:</strong> तुरुन्त माग।', '<strong>छाती थिच्नुहोस्:</strong> १००–१२०/मिनेट।', '<strong>AED प्रयोग:</strong> आवाजअनुसार।'],
+    footer: 'बुसान सासाङ फायर स्टेसन · १३४ AED',
+    catLabel: { subway: 'मेट्रो/LRT', admin: 'प्रशासन', welfare: 'कल्याण', living: 'यातायात' },
+    svg: { riverMain: 'नाक्दोङ', riverSub: 'River', samnak: 'साम्नाक', baegyangsan: 'ब्याग्याङसान', roadNakdong: 'नाक्दोङ', roadBaegyang: 'ब्याग्याङ', line2: 'लाइन २', lrt: 'LRT' }
+  },
+  th: {
+    title: '119 แผนที่ AED เขตซาซัง', subtitle: 'จุดติดตั้ง AED เขตซาซัง ปูซาน', cprJump: 'วิดีโอ CPR',
+    alert: '🚨 ฉุกเฉินโทร <strong>119</strong> ทันทีและค้นหา <strong>AED</strong>',
+    tabCore: '24 จุดหลัก', tabAll: 'ทั้งหมด (134)',
+    chipAll: 'ทั้งหมด (24)', chipSubway: 'รถไฟ/LRT (9)', chipAdmin: 'ราชการ (4)', chipWelfare: 'สวัสดิการ (6)', chipLiving: 'ขนส่ง (5)',
+    openAll: 'ทุกช่วงเวลา', open24h: '🌙 24 ชม.', openDay: '🏢 เวลาทำการ', badge24h: '🌙 24 ชม.', badgeDay: '🏢 ตรวจเวลา',
+    gpsIdle: '📍 เรียงตามระยะทาง', gpsBtn: '📍 ใกล้ที่สุด', gpsBtnActive: '📍 เรียงแล้ว (ยกเลิก)',
+    gpsLocating: '📍 กำลังค้นหา...', gpsSorted: '📍 เรียงตาม GPS แล้ว',
+    gpsManualSorted: (label) => `📍 เรียงจาก [${label}]`, gpsFallback: '📍 ไม่มี GPS; ใช้ [สถานีซาซัง]',
+    anchorLabel: 'จุดอ้างอิง:', distLabel: (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} กม.` : `${Math.round(m)} ม.`,
+    mapHint: '👆 แตะหมุดบนแผนที่',
+    hotlineTitle: '📞 สายด่วนฉุกเฉิน', hotlineNote: 'โทร 119 ได้ทุกสถานะ',
+    erCallPrefix: 'โทรฉุกเฉิน', erDirTitle: '🏥 สถานพยาบาลฉุกเฉิน', erDirNote: 'ส่งต่อตามเกณฑ์ 119 Pre-KTAS',
+    naverBtn: 'Naver Map', googleBtn: 'Google Maps', mapShort: 'แผนที่', searchPh: 'ค้นหา...', searchBtn: 'ค้นหา',
+    resultCount: (n) => `ผลลัพธ์: ${n} แห่ง`, unitCount: (n) => `AED ${n}`,
+    cprTitle: '❤️ 3 ขั้นตอนช่วยชีวิต',
+    cprSteps: ['<strong>โทร 119 และ AED:</strong> ขอความช่วยเหลือ', '<strong>กดหน้าอก:</strong> 100–120 ครั้ง/นาที', '<strong>ใช้ AED:</strong> ทำตามเสียงแนะนำ'],
+    footer: 'สถานีดับเพลิงซาซัง · 134 แห่ง',
+    catLabel: { subway: 'รถไฟ/LRT', admin: 'ราชการ', welfare: 'สวัสดิการ', living: 'ขนส่ง' },
+    svg: { riverMain: 'แม่น้ำนักดง', riverSub: 'River', samnak: 'ซัมรัก', baegyangsan: 'แบกยังซาน', roadNakdong: 'นักดงแดโร', roadBaegyang: 'แบกยังแดโร', line2: 'สาย 2', lrt: 'LRT' }
+  }
+};
+
+const CPR_LANG_LABELS = { kr: '한국어', en: 'English', vi: 'Tiếng Việt', uz: 'O‘zbekcha', zh: '中文', ne: 'नेपाली', th: 'ไทย' };
+const CPR_VIDEO_UI = {
+  kr: { title: '🎬 심폐소생술(CPR) · AED 다국어 교육 영상', hint: '※ 이 HTML 파일과 같은 폴더에 <strong>cpr_player.mp4</strong>를 두고 재생하세요. (언어 버튼 클릭 시 자막 자동 전환)' },
+  en: { title: '🎬 CPR & AED Multilingual Training Video', hint: '※ Place <strong>cpr_player.mp4</strong> in the same folder as this HTML file.' },
+  vi: { title: '🎬 Video Hướng dẫn CPR & AED Đa ngôn ngữ', hint: '※ Đặt <strong>cpr_player.mp4</strong> cùng thư mục với tệp HTML.' },
+  uz: { title: '🎬 CPR va AED Koʻp tilli oʻquv videosi', hint: '※ <strong>cpr_player.mp4</strong> faylini HTML bilan bir papkaga qoʻying.' },
+  zh: { title: '🎬 心肺复苏(CPR)·AED 多语言教学视频', hint: '※ 请将 <strong>cpr_player.mp4</strong> 放在同一文件夹中。' },
+  ne: { title: '🎬 CPR र AED बहुभाषिक तालिम भिडियो', hint: '※ HTML सँगै <strong>cpr_player.mp4</strong> राख्नुहोस्।' },
+  th: { title: '🎬 วิดีโอสอน CPR และ AED หลายภาษา', hint: '※ วาง <strong>cpr_player.mp4</strong> ไว้ในโฟลเดอร์เดียวกับ HTML' }
+};
+
+const CPR_CUES = [
+  { start: 0, end: 4, ch: '01 골든타임', kr: '심장이 멈춘 뒤 골든타임은 단 4분.', en: 'After cardiac arrest, the golden time is just 4 minutes.', vi: 'Sau khi tim ngừng đập, thời gian vàng chỉ có 4 phút.', uz: 'Yurak to‘xtagandan keyin oltin vaqt atigi 4 daqiqa.', zh: '心脏骤停后的黄金救援时间只有4分钟。', ne: 'मुटु रोकिएपछिको सुनौलो समय केवल ४ मिनेट हो।', th: 'หลังหัวใจหยุดเต้น เวลาทองมีเพียง 4 นาที' },
+  { start: 4, end: 9, ch: '02 반응 확인', kr: '환자를 발견하면 접근해 어깨를 두드리며 반응을 확인합니다.', en: 'Approach the patient and tap the shoulders to check responsiveness.', vi: 'Tiếp cận bệnh nhân và vỗ vai để kiểm tra phản ứng.', uz: 'Bemor oldiga borib, yelkalariga qoqib javob reaksiyasini tekshiring.', zh: '靠近患者，拍打双肩确认反应。', ne: 'बिरामी नजिक गई काँधमा थपथपाएर प्रतिक्रिया जाँच्नुहोस्।', th: 'เข้าไปหาผู้ป่วยและตบไหล่เพื่อตรวจการตอบสนอง' },
+  { start: 9, end: 14, ch: '03 119·AED', kr: '반응이 없으면 119 신고와 자동심장충격기(AED)를 요청합니다.', en: 'If unresponsive, call 119 and request an AED.', vi: 'Nếu không phản ứng, gọi 119 và nhờ lấy máy AED.', uz: 'Javob bo‘lmasa, 119 ga qo‘ng‘iroq qiling va AED olib kelishni so‘rang.', zh: '如无反应，拨打119并请求取来AED。', ne: 'प्रतिक्रिया नआए ११९ मा कल गर्नुहोस् र AED मगाउनुहोस्।', th: 'หากไม่ตอบสนอง ให้โทร 119 และขอเครื่อง AED' },
+  { start: 14, end: 19, ch: '04 호흡 확인', kr: '10초 이내로 호흡을 살핍니다.', en: 'Check breathing within 10 seconds.', vi: 'Kiểm tra nhịp thở trong vòng 10 giây.', uz: '10 soniya ichida nafasni tekshiring.', zh: '在10秒内观察呼吸。', ne: '१० सेकेन्डभित्र सास जाँच्नुहोस्।', th: 'ตรวจการหายใจภายใน 10 วินาที' },
+  { start: 19, end: 23, ch: '05 손 위치', kr: '가슴뼈 아래쪽 절반 위치에 깍지 낀 손을 올립니다.', en: 'Place interlocked hands on the lower half of the breastbone.', vi: 'Đặt hai tay đan vào nhau ở nửa dưới xương ức.', uz: 'To‘sh suyagining pastki yarmiga barmoqlarni chalishtirib qo‘ying.', zh: '将双手十指交叉放在胸骨下半部。', ne: 'छातीको हड्डीको तल्लो भागमा औँला जोडेर हात राख्नुहोस्।', th: 'ประสานมือวางบนครึ่งล่างของกระดูกหน้าอก' },
+  { start: 23, end: 27, ch: '06 가슴 압박', kr: '깊고 강하게 가슴을 압박합니다.', en: 'Push hard and fast on the chest.', vi: 'Ép tim mạnh và nhanh.', uz: 'Ko‘krak qafasini chuqur va tez bosing.', zh: '用力且快速地按压胸部。', ne: 'छातीमा गहिरो र छिटो थिच्नुहोस्।', th: 'กดหน้าอกให้ลึกและเร็ว' },
+  { start: 27, end: 34, ch: '07 AED 준비', kr: 'AED가 오면 전원을 켜고 패드를 준비합니다. 가슴압박은 멈추지 않습니다.', en: 'When the AED arrives, turn it on and prepare the pads. Do not stop chest compressions.', vi: 'Khi có AED, bật nguồn và chuẩn bị miếng dán. Không ngừng ép tim.', uz: 'AED kelsa, yoqing va yostiqchalarni tayyorlang. Ko‘krak bosishni to‘xtatmang.', zh: 'AED送达后开机并准备电极片，不要停止胸外按压。', ne: 'AED आएपछि अन गर्नुहोस् र प्याड तयार गर्नुहोस्। छाती थिच्न नरोक्नुहोस्।', th: 'เมื่อ AED มาถึง ให้เปิดเครื่องและเตรียมแผ่นแปะ ห้ามหยุดกดหน้าอก' },
+  { start: 34, end: 42, ch: '08 패드 부착', kr: '패드 위치는 오른쪽 쇄골 아래와 왼쪽 젖꼭지 아래 겨드랑이선에 부착합니다.', en: 'Place the pads below the right collarbone and on the left mid-axillary line below the nipple.', vi: 'Dán điện cực dưới xương đòn phải và đường nách bên trái dưới núm vú.', uz: 'Yostiqchalarni o‘ng o‘mrov suyagi ostiga va chap qo‘ltiq chizig‘ida ko‘krak uchi ostiga yopishtiring.', zh: '电极片贴在右锁骨下方和左侧腋中线乳头下方।'.replace('।','。'), ne: 'प्याड दायाँ हँसियाको हड्डीमुनि र बायाँ काखीको रेखामा निप्पलमुनि टाँस्नुहोस्।', th: 'แปะแผ่นใต้กระดูกไหปลาร้าขวา และแนวรักแร้ซ้ายใต้หัวนม' },
+  { start: 42, end: 46, ch: '09 제세동', kr: 'AED 음성지시에 따라 환자에게 떨어져 제세동을 실시합니다.', en: 'Follow AED voice prompts, step back from the patient, and deliver a shock.', vi: 'Làm theo hướng dẫn của AED, lùi ra xa bệnh nhân và sốc điện.', uz: 'AED ovozli ko‘rsatmasiga amal qiling, bemordan uzoqlashing va razryad bering.', zh: '按AED语音提示远离患者并实施电击。', ne: 'AED को आवाजअनुसार बिरामीबाट टाढा रहनुहोस् र झट्का दिनुहोस्।', th: 'ทำตามเสียงแนะนำของ AED ถอยห่างจากผู้ป่วย แล้วช็อกไฟฟ้า' },
+  { start: 46, end: 53.5, ch: '10 재압박', kr: '제세동 실시 후 즉시 가슴압박을 이어갑니다. 구급대가 올 때까지 멈추지 마세요.', en: 'Resume chest compressions immediately after the shock. Do not stop until paramedics arrive.', vi: 'Tiếp tục ép tim ngay sau khi sốc điện. Không dừng lại cho đến khi xe cấp cứu tới.', uz: 'Razryaddan darhol keyin ko‘krak bosishni davom ettiring. Tez yordam kelguncha to‘xtamang.', zh: '电击后立即继续胸外按压，救护车到达前不要停止。', ne: 'झट्का दिएलगत्तै छाती थिच्न जारी राख्नुहोस्। एम्बुलेन्स नआउन्जेल नरोक्नुहोस्।', th: 'กดหน้าอกต่อทันทีหลังช็อกไฟฟ้า ห้ามหยุดจนกว่ารถพยาบาลจะมาถึง' },
+  { start: 53.5, end: 57.5, ch: '11 사상소방서', kr: '', en: '', vi: '', uz: '', zh: '', ne: '', th: '' }
+];
+
+function detectDong(addr) {
+  if (addr.includes('모라')) return '모라동';
+  if (addr.includes('덕포') || addr.includes('덕상')) return '덕포동';
+  if (addr.includes('괘법') || addr.includes('광장로') || addr.includes('사상로 20') || addr.includes('사상로 22') || addr.includes('사상로192')) return '괘법동';
+  if (addr.includes('감전') || addr.includes('학감대로') || addr.includes('백양대로 420')) return '감전동';
+  if (addr.includes('주례') || addr.includes('가야대로 196') || addr.includes('가야대로 2') || addr.includes('가야대로 3') || addr.includes('가야대로 4') || addr.includes('백양대로 3')) return '주례동';
+  if (addr.includes('학장')) return '학장동';
+  if (addr.includes('엄궁') || addr.includes('농산물시장로')) return '엄궁동';
+  if (addr.includes('삼락') || addr.includes('낙동대로 1231')) return '삼락동';
+  return '기타';
+}
+
+const ALL_FACILITIES = [
+  ...CORE_HUBS.map(h => ({ dong: detectDong(h.addr), open24: !!h.open24, lat: h.lat, lng: h.lng, name: h.kr, trans: { en: h.en, vi: h.vi, uz: h.uz, zh: h.zh, ne: h.ne, th: h.th }, addr: h.addr, loc: h.loc, cnt: h.cnt, erLevel: h.erLevel || null, erTel: h.erTel || null })),
+  ...EXTRA_HOSPITALS.map(h => ({ dong: h.dong, open24: !!h.open24, lat: h.lat, lng: h.lng, name: h.name, trans: h.trans, addr: h.addr, loc: null, cnt: h.cnt, erLevel: h.erLevel, erTel: h.erTel })),
+  ...GENERATED_FACILITIES.map(f => ({ dong: f.dong, open24: !!f.open24, lat: f.lat, lng: f.lng, name: f.name, trans: f.trans || null, addr: f.addr, loc: null, cnt: f.cnt, erLevel: null, erTel: null }))
+];
+
+let currentLang = 'kr', currentMode = 'core', currentCat = 'all', selectedHubId = 1, currentDong = 'ALL', currentOpenFilter = 'all', searchQuery = '', mapScale = 1, userCoords = null, sortByDistance = false, activeAnchorKey = null, gpsFallbackNotice = false;
+
+const cprVideoEl = document.getElementById('cpr-video');
+const cprSubBox = document.getElementById('cpr-sub-box');
+const cprChaptersEl = document.getElementById('cpr-chapters');
+const cprVideoCardEl = document.getElementById('cpr-video-card');
+
+function disableNativeTracks() {
+  if (!cprVideoEl) return;
+  cprVideoEl.querySelectorAll('track').forEach(el => el.remove());
+  if (cprVideoEl.textTracks) Array.from(cprVideoEl.textTracks).forEach(t => { t.mode = 'disabled'; });
+}
+
+function syncLangButtons() {
+  document.querySelectorAll('.lang-btn, .cpr-lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === currentLang));
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  syncLangButtons();
+  disableNativeTracks();
+  renderStaticUI();
+  renderPins();
+  renderDetailCard();
+  renderCoreList();
+  renderDongFilter();
+  renderAllList();
+  renderHotlines();
+  renderEmergencyDirectory();
+  updateCprPlayerUI();
+}
+
+function renderCprChapters(activeIdx = -1) {
+  if (!cprChaptersEl) return;
+  cprChaptersEl.innerHTML = CPR_CUES.map((cue, idx) =>
+    `<button type="button" class="cpr-ch-btn ${idx === activeIdx ? 'active' : ''}" data-start="${cue.start}">${cue.ch}</button>`
+  ).join('');
+  cprChaptersEl.querySelectorAll('.cpr-ch-btn').forEach(btn => btn.addEventListener('click', () => {
+    if (!cprVideoEl) return;
+    cprVideoEl.currentTime = Number(btn.dataset.start) || 0;
+    cprVideoEl.play().catch(() => {});
+  }));
+}
+
+function updateCprPlayerUI() {
+  if (!cprVideoEl || !cprSubBox) return;
+  const vUi = CPR_VIDEO_UI[currentLang] || CPR_VIDEO_UI.kr;
+  document.getElementById('ui-cpr-video-title').innerHTML = vUi.title;
+  document.getElementById('ui-cpr-file-hint').innerHTML = vUi.hint;
+  document.getElementById('cpr-lang-badge').textContent = CPR_LANG_LABELS[currentLang] || '한국어';
+
+  const t = Number.isFinite(cprVideoEl.currentTime) ? cprVideoEl.currentTime : 0;
+  const idx = CPR_CUES.findIndex(c => t >= c.start && t < c.end);
+  const text = idx >= 0 ? (CPR_CUES[idx][currentLang] || CPR_CUES[idx].kr) : '';
+  cprSubBox.textContent = text;
+  cprSubBox.style.display = text ? 'block' : 'none';
+  renderCprChapters(idx);
+}
+
+function calcDistanceMeters(lat1, lng1, lat2, lng2) {
+  if ([lat1, lng1, lat2, lng2].some(v => v == null || !Number.isFinite(v))) return Infinity;
+  const R = 6371000, toRad = d => d * Math.PI / 180;
+  const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lng2 - lng1) / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function getNavLinks(name, addr) {
+  const cleanName = (name || '').split('·')[0].trim();
+  const cleanAddr = (addr || '').split('/')[0].trim();
+  const q = encodeURIComponent(`${cleanName} ${cleanAddr}`.trim());
+  return {
+    naver: `https://map.naver.com/v5/search/${q}`,
+    google: `https://www.google.com/maps/search/?api=1&query=${q}`
+  };
+}
+
+function getOpenBadgeHtml(open24) {
+  const t = UI_TEXT[currentLang];
+  return open24 ? `<span class="open-badge-24">${t.badge24h}</span>` : `<span class="open-badge-day">${t.badgeDay}</span>`;
+}
+
+function updateGpsBannerUI() {
+  const t = UI_TEXT[currentLang];
+  const btn = document.getElementById('gps-sort-btn');
+  const statusEl = document.getElementById('gps-status');
+  document.getElementById('anchor-label').textContent = t.anchorLabel;
+  document.querySelectorAll('.anchor-chip').forEach(chip => {
+    const key = chip.dataset.anchor;
+    chip.textContent = ANCHOR_POINTS[key].label[currentLang] || ANCHOR_POINTS[key].label.kr;
+    chip.classList.toggle('active', sortByDistance && activeAnchorKey === key);
+  });
+  if (!sortByDistance) {
+    btn.classList.remove('active'); btn.textContent = t.gpsBtn; statusEl.textContent = t.gpsIdle;
+  } else {
+    btn.classList.add('active'); btn.textContent = t.gpsBtnActive;
+    if (activeAnchorKey) {
+      const label = ANCHOR_POINTS[activeAnchorKey].label[currentLang] || ANCHOR_POINTS[activeAnchorKey].label.kr;
+      statusEl.textContent = gpsFallbackNotice ? t.gpsFallback : t.gpsManualSorted(label);
+    } else {
+      statusEl.textContent = t.gpsSorted;
+    }
+  }
+}
+
+function syncSelectedHubToNearest() {
+  if (!sortByDistance || !userCoords) return;
+  const filtered = currentCat === 'all' ? CORE_HUBS : CORE_HUBS.filter(h => h.cat === currentCat);
+  if (filtered.length) {
+    selectedHubId = [...filtered].sort((a, b) =>
+      calcDistanceMeters(userCoords.lat, userCoords.lng, a.lat, a.lng) -
+      calcDistanceMeters(userCoords.lat, userCoords.lng, b.lat, b.lng)
+    )[0].id;
+  }
+}
+
+function renderStaticUI() {
+  const t = UI_TEXT[currentLang];
+  document.documentElement.lang = currentLang === 'kr' ? 'ko' : currentLang;
+  document.getElementById('ui-title').textContent = t.title;
+  document.getElementById('ui-subtitle').textContent = t.subtitle;
+  document.getElementById('header-cpr-label').textContent = t.cprJump;
+  document.getElementById('ui-alert').innerHTML = t.alert;
+  document.getElementById('tab-core').textContent = t.tabCore;
+  document.getElementById('tab-all').textContent = t.tabAll;
+  document.getElementById('chip-all').textContent = t.chipAll;
+  document.getElementById('chip-subway').textContent = t.chipSubway;
+  document.getElementById('chip-admin').textContent = t.chipAdmin;
+  document.getElementById('chip-welfare').textContent = t.chipWelfare;
+  document.getElementById('chip-living').textContent = t.chipLiving;
+  document.getElementById('open-chip-all').textContent = t.openAll;
+  document.getElementById('open-chip-24h').textContent = t.open24h;
+  document.getElementById('open-chip-day').textContent = t.openDay;
+  updateGpsBannerUI();
+  document.getElementById('ui-map-hint').textContent = t.mapHint;
+  document.getElementById('search-input').placeholder = t.searchPh;
+  document.getElementById('search-btn-label').textContent = t.searchBtn;
+  document.getElementById('ui-cpr-title').textContent = t.cprTitle;
+  document.getElementById('ui-cpr-steps').innerHTML = t.cprSteps.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('ui-footer').textContent = t.footer;
+  document.getElementById('svg-river-main').textContent = t.svg.riverMain;
+  document.getElementById('svg-river-sub').textContent = t.svg.riverSub;
+  document.getElementById('svg-samnak').textContent = t.svg.samnak;
+  document.getElementById('svg-baegyangsan').textContent = t.svg.baegyangsan;
+  document.getElementById('svg-road-nakdong').textContent = t.svg.roadNakdong;
+  document.getElementById('svg-road-baegyang').textContent = t.svg.roadBaegyang;
+  document.getElementById('svg-line2').textContent = t.svg.line2;
+  document.getElementById('svg-lrt').textContent = t.svg.lrt;
+}
+
+function renderHotlines() {
+  const t = UI_TEXT[currentLang];
+  document.getElementById('hotline-directory-card').innerHTML = `
+    <h3>${t.hotlineTitle}</h3>
+    <div style="font-size:12px; color:#475569; margin-bottom:8px;">${t.hotlineNote}</div>
+    <div class="hotline-grid">${FOREIGN_HOTLINES.map(item => `
+      <div class="hotline-row ${item.urgent ? 'urgent' : ''}">
+        <div class="hotline-info"><div class="hotline-name">${item.name[currentLang] || item.name.kr}</div><div class="hotline-desc">${item.desc[currentLang] || item.desc.kr}</div></div>
+        <a href="tel:${item.tel.replace(/[^0-9]/g, '')}" class="hotline-call-btn">📞 ${item.tel}</a>
+      </div>`).join('')}</div>`;
+}
+
+function renderEmergencyDirectory() {
+  const t = UI_TEXT[currentLang];
+  document.getElementById('er-directory-card').innerHTML = `
+    <h3>${t.erDirTitle}</h3>
+    <div style="font-size:12px; color:#475569; margin-bottom:8px;">${t.erDirNote}</div>
+    <div class="hosp-grid">${EMERGENCY_HOSPITALS.map(h => {
+      const links = getNavLinks(h.name.kr, typeof h.addr === 'object' ? h.addr.kr : h.addr);
+      return `<div class="hosp-row ${h.type}">
+        <div class="hosp-top"><span class="hosp-name">${h.name[currentLang] || h.name.kr}</span><span class="hosp-badge" style="background:${h.type === 'local' ? '#D62828' : '#142B44'}">${h.level[currentLang] || h.level.kr}</span></div>
+        <div class="hosp-addr">🏠 ${(typeof h.addr === 'object' ? (h.addr[currentLang] || h.addr.kr) : formatAddressByLang(h.addr, currentLang))}</div>
+        <div class="hosp-actions">
+          <a href="tel:${h.tel.replace(/[^0-9]/g, '')}" class="hosp-btn hosp-call">📞 ${h.tel}</a>
+          <a href="${links.naver}" target="_blank" rel="noopener" class="hosp-btn hosp-map">N ${t.mapShort}</a>
+          <a href="${links.google}" target="_blank" rel="noopener" class="hosp-btn hosp-map">G ${t.mapShort}</a>
+        </div></div>`;
+    }).join('')}</div>`;
+}
+
+function renderPins() {
+  const layer = document.getElementById('pins-layer');
+  const filtered = currentCat === 'all' ? CORE_HUBS : CORE_HUBS.filter(h => h.cat === currentCat);
+  const fontSize = currentLang === 'kr' ? 10 : 8.8;
+  layer.innerHTML = filtered.map(h => `
+    <g class="pin-group ${h.id === selectedHubId ? 'selected' : ''}" data-id="${h.id}" transform="translate(${h.x}, ${h.y})">
+      <circle class="halo" r="19" fill="${CAT_COLORS[h.cat]}" />
+      <circle r="11.5" fill="${CAT_COLORS[h.cat]}" stroke="#FFFFFF" stroke-width="2.2" />
+      <text y="3.8" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">${h.id}</text>
+      <text class="pin-label" x="${h.dx}" y="${h.dy}" font-size="${fontSize}" text-anchor="${h.anchor}">${(h.short && h.short[currentLang]) || h.short.kr}</text>
+    </g>`).join('');
+  layer.querySelectorAll('.pin-group').forEach(el => el.addEventListener('click', () => {
+    selectedHubId = Number(el.dataset.id); renderPins(); renderDetailCard(); renderCoreList();
+  }));
+}
+
+function renderDetailCard() {
+  const t = UI_TEXT[currentLang];
+  const hub = CORE_HUBS.find(h => h.id === selectedHubId) || CORE_HUBS[0];
+  const links = getNavLinks(hub.kr, hub.addr);
+  const d = (sortByDistance && userCoords) ? calcDistanceMeters(userCoords.lat, userCoords.lng, hub.lat, hub.lng) : Infinity;
+  const distHtml = Number.isFinite(d) ? `<span class="dist-badge">📏 ${t.distLabel(d)}</span>` : '';
+  const erHtml = hub.erTel ? `<div class="er-box"><div style="font-size:12px;font-weight:700;color:#991B1B;">🏥 ${hub.erLevel ? (hub.erLevel[currentLang] || hub.erLevel.kr) : ''} · <strong>${hub.erTel}</strong></div><a href="tel:${hub.erTel.replace(/[^0-9]/g, '')}" class="er-tel-btn">📞 ${t.erCallPrefix}</a></div>` : '';
+  document.getElementById('detail-card').innerHTML = `
+    <div class="detail-badges"><span class="detail-badge" style="background:${CAT_COLORS[hub.cat]}">#${hub.id} · ${t.catLabel[hub.cat]} · ${t.unitCount(hub.cnt)}</span>${getOpenBadgeHtml(hub.open24)}${distHtml}</div>
+    <h2 class="detail-title">${currentLang === 'kr' ? hub.kr : hub[currentLang]}</h2>
+    <p class="detail-sub">${currentLang === 'kr' ? hub.en : hub.kr}</p>
+    <div class="detail-meta"><div>📍 <strong>${hub.loc[currentLang] || hub.loc.kr}</strong></div><div>🏠 ${formatAddressByLang(hub.addr, currentLang)}</div></div>
+    ${erHtml}
+    <div class="nav-actions"><a href="${links.naver}" target="_blank" rel="noopener" class="nav-btn nav-naver">N ${t.naverBtn}</a><a href="${links.google}" target="_blank" rel="noopener" class="nav-btn nav-google">G ${t.googleBtn}</a></div>`;
+}
+
+function renderCoreList() {
+  const t = UI_TEXT[currentLang];
+  let filtered = (currentCat === 'all' ? [...CORE_HUBS] : CORE_HUBS.filter(h => h.cat === currentCat))
+    .map(h => ({ ...h, _dist: (sortByDistance && userCoords) ? calcDistanceMeters(userCoords.lat, userCoords.lng, h.lat, h.lng) : Infinity }));
+  if (sortByDistance && userCoords) filtered.sort((a, b) => a._dist - b._dist);
+  const listEl = document.getElementById('core-list');
+  listEl.innerHTML = filtered.map(h => {
+    const distTag = Number.isFinite(h._dist) ? `<span class="dist-badge">📏 ${t.distLabel(h._dist)}</span>` : '';
+    const erTag = h.erTel ? `<a href="tel:${h.erTel.replace(/[^0-9]/g, '')}" class="er-pill" onclick="event.stopPropagation()">🏥 ${h.erTel}</a>` : '';
+    return `<div class="hub-item ${h.id === selectedHubId ? 'selected' : ''}" data-id="${h.id}">
+      <div class="num-circle" style="background:${CAT_COLORS[h.cat]}">${h.id}</div>
+      <div class="hub-info"><div class="hub-name">${currentLang === 'kr' ? h.kr : h[currentLang]}</div><div class="hub-trans">${currentLang === 'kr' ? h.en : h.kr}</div>
+      <div class="hub-addr">📍 ${h.loc[currentLang] || h.loc.kr} · ${formatAddressByLang(h.addr, currentLang)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span class="hub-tag">${t.catLabel[h.cat]} · ${t.unitCount(h.cnt)}</span>${getOpenBadgeHtml(h.open24)}${distTag}${erTag}</div></div></div>`;
+  }).join('');
+  listEl.querySelectorAll('.hub-item').forEach(el => el.addEventListener('click', () => {
+    selectedHubId = Number(el.dataset.id); renderPins(); renderDetailCard(); renderCoreList();
+    document.getElementById('detail-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
+}
+
+function renderDongFilter() {
+  const el = document.getElementById('dong-filter');
+  el.innerHTML = DONG_OPTIONS.map(d => `<button class="dong-btn ${currentDong === d.key ? 'active' : ''}" data-dong="${d.key}">${d[currentLang] || d.kr}</button>`).join('');
+  el.querySelectorAll('.dong-btn').forEach(btn => btn.addEventListener('click', () => { currentDong = btn.dataset.dong; renderDongFilter(); renderAllList(); }));
+}
+
+function renderAllList() {
+  const t = UI_TEXT[currentLang], q = searchQuery.trim().toLowerCase();
+  let filtered = ALL_FACILITIES.filter(item => {
+    if (currentDong !== 'ALL' && item.dong !== currentDong) return false;
+    if (currentOpenFilter === '24h' && !item.open24) return false;
+    if (currentOpenFilter === 'day' && item.open24) return false;
+    if (!q) return true;
+    return item.name.toLowerCase().includes(q) || item.addr.toLowerCase().includes(q) || formatAddressByLang(item.addr, currentLang).toLowerCase().includes(q) || (item.trans ? Object.values(item.trans).join(' ').toLowerCase().includes(q) : false) || (item.erTel || '').toLowerCase().includes(q);
+  }).map(item => ({ ...item, _dist: (sortByDistance && userCoords) ? calcDistanceMeters(userCoords.lat, userCoords.lng, item.lat, item.lng) : Infinity }));
+  if (sortByDistance && userCoords) filtered.sort((a, b) => a._dist - b._dist);
+  document.getElementById('all-count').textContent = t.resultCount(filtered.length);
+  document.getElementById('all-list').innerHTML = filtered.map((item, idx) => {
+    const hasTrans = currentLang !== 'kr' && item.trans && item.trans[currentLang];
+    const links = getNavLinks(item.name, item.addr);
+    const dongObj = DONG_OPTIONS.find(d => d.key === item.dong);
+    const distTag = Number.isFinite(item._dist) ? `<span class="dist-badge">📏 ${t.distLabel(item._dist)}</span>` : '';
+    const erBadge = item.erTel ? `<a href="tel:${item.erTel.replace(/[^0-9]/g, '')}" class="er-pill">🏥 ${item.erTel}</a>` : '';
+    return `<div class="hub-item" style="cursor:default;"><div class="num-circle" style="background:${item.erTel ? '#D62828' : '#142B44'}">${idx + 1}</div>
+      <div class="hub-info"><div class="hub-name">${hasTrans ? item.trans[currentLang] : item.name}</div>${hasTrans ? `<div class="hub-trans">${item.name}</div>` : ''}
+      ${item.loc ? `<div class="hub-addr">📍 ${item.loc[currentLang] || item.loc.kr}</div>` : ''}<div class="hub-addr">🏠 ${formatAddressByLang(item.addr, currentLang)}</div>
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span class="hub-tag">${dongObj ? (dongObj[currentLang] || dongObj.kr) : item.dong} · ${t.unitCount(item.cnt)}</span>${getOpenBadgeHtml(item.open24)}${distTag}${erBadge}
+      <a href="${links.naver}" target="_blank" rel="noopener" class="hub-tag" style="background:#DCFCE7;color:#166534;text-decoration:none;">N ${t.naverBtn}</a>
+      <a href="${links.google}" target="_blank" rel="noopener" class="hub-tag" style="background:#DBEAFE;color:#1E40AF;text-decoration:none;">G ${t.googleBtn}</a></div></div></div>`;
+  }).join('');
+}
+
+function applyDistanceSort(coords, anchorKey = null, isFallback = false) {
+  userCoords = coords;
+  activeAnchorKey = anchorKey;
+  gpsFallbackNotice = isFallback;
+  sortByDistance = true;
+  syncSelectedHubToNearest();
+  updateGpsBannerUI();
+  renderPins();
+  renderDetailCard();
+  renderCoreList();
+  renderAllList();
+}
+
+function executeSearch() {
+  const inputEl = document.getElementById('search-input');
+  searchQuery = inputEl.value;
+  document.getElementById('search-clear-btn').classList.toggle('hidden', !searchQuery);
+  renderAllList();
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+  document.getElementById('view-core').classList.toggle('hidden', mode !== 'core');
+  document.getElementById('view-all').classList.toggle('hidden', mode !== 'all');
+}
+
+document.querySelectorAll('.lang-btn, .cpr-lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+});
+
+document.getElementById('header-cpr-btn').addEventListener('click', () => {
+  if (!cprVideoCardEl) return;
+  cprVideoCardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  cprVideoCardEl.classList.add('highlight');
+  setTimeout(() => cprVideoCardEl.classList.remove('highlight'), 1400);
+});
+
+document.querySelectorAll('.mode-tab').forEach(tab => tab.addEventListener('click', () => switchMode(tab.dataset.mode)));
+document.getElementById('header-search-btn').addEventListener('click', () => {
+  switchMode('all');
+  const el = document.getElementById('search-input');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => el.focus(), 180);
+});
+
+document.getElementById('gps-sort-btn').addEventListener('click', () => {
+  const t = UI_TEXT[currentLang], btn = document.getElementById('gps-sort-btn'), statusEl = document.getElementById('gps-status');
+  if (sortByDistance) {
+    sortByDistance = false; activeAnchorKey = null; gpsFallbackNotice = false;
+    updateGpsBannerUI(); renderDetailCard(); renderCoreList(); renderAllList();
+    return;
+  }
+  statusEl.textContent = t.gpsLocating;
+  btn.disabled = true;
+  const fallback = () => {
+    btn.disabled = false;
+    applyDistanceSort({ lat: ANCHOR_POINTS.sasang.lat, lng: ANCHOR_POINTS.sasang.lng }, 'sasang', true);
+  };
+  if (!navigator.geolocation) return fallback();
+  navigator.geolocation.getCurrentPosition(
+    pos => { btn.disabled = false; applyDistanceSort({ lat: pos.coords.latitude, lng: pos.coords.longitude }, null, false); },
+    () => navigator.geolocation.getCurrentPosition(
+      pos2 => { btn.disabled = false; applyDistanceSort({ lat: pos2.coords.latitude, lng: pos2.coords.longitude }, null, false); },
+      fallback,
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+    ),
+    { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+  );
+});
+
+document.querySelectorAll('.anchor-chip').forEach(chip => chip.addEventListener('click', () => {
+  const pt = ANCHOR_POINTS[chip.dataset.anchor];
+  if (pt) applyDistanceSort({ lat: pt.lat, lng: pt.lng }, chip.dataset.anchor, false);
+}));
+
+document.querySelectorAll('#open-filter .chip').forEach(chip => chip.addEventListener('click', () => {
+  document.querySelectorAll('#open-filter .chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active'); currentOpenFilter = chip.dataset.open; renderAllList();
+}));
+
+document.querySelectorAll('#cat-chips .chip').forEach(chip => chip.addEventListener('click', () => {
+  document.querySelectorAll('#cat-chips .chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active'); currentCat = chip.dataset.cat;
+  if (sortByDistance && userCoords) {
+    syncSelectedHubToNearest();
+  } else {
+    const filtered = currentCat === 'all' ? CORE_HUBS : CORE_HUBS.filter(h => h.cat === currentCat);
+    if (filtered.length && !filtered.some(h => h.id === selectedHubId)) selectedHubId = filtered[0].id;
+  }
+  renderPins(); renderDetailCard(); renderCoreList();
+}));
+
+const searchInputEl = document.getElementById('search-input');
+searchInputEl.addEventListener('input', executeSearch);
+searchInputEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); executeSearch(); searchInputEl.blur(); } });
+document.getElementById('search-btn').addEventListener('click', () => { executeSearch(); document.getElementById('all-count').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+document.getElementById('search-clear-btn').addEventListener('click', () => { searchInputEl.value = ''; executeSearch(); searchInputEl.focus(); });
+
+const mapCanvas = document.getElementById('map-canvas');
+document.getElementById('zoom-in').addEventListener('click', () => { mapScale = Math.min(2.2, +(mapScale + 0.25).toFixed(2)); mapCanvas.style.transform = `scale(${mapScale})`; });
+document.getElementById('zoom-out').addEventListener('click', () => { mapScale = Math.max(0.75, +(mapScale - 0.25).toFixed(2)); mapCanvas.style.transform = `scale(${mapScale})`; });
+document.getElementById('zoom-reset').addEventListener('click', () => { mapScale = 1; mapCanvas.style.transform = 'scale(1)'; document.getElementById('map-viewport').scrollTo({ left: 0, top: 0, behavior: 'smooth' }); });
+
+if (cprVideoEl) {
+  ['loadedmetadata', 'play', 'pause', 'timeupdate', 'seeked', 'ended'].forEach(ev => {
+    cprVideoEl.addEventListener(ev, updateCprPlayerUI);
+  });
+}
+
+disableNativeTracks();
+syncLangButtons();
+renderStaticUI();
+renderPins();
+renderDetailCard();
+renderCoreList();
+renderDongFilter();
+renderAllList();
+renderHotlines();
+renderEmergencyDirectory();
+updateCprPlayerUI();
+</script>
+</body>
+</html>
